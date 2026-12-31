@@ -17,3 +17,7 @@ A visible price can look unsupported in a screenshot even when it was explicitly
 ## 2026-12-31 · 002
 
 Responsive checks need distinct phone and desktop journeys that capture the navigation and the action in context, not only the first viewport. Before adding sections or claims, trace every visible detail to the brief or spec; when several content pages are unsupported by the supplied facts, link to clear sections on one page instead.
+
+## 2026-12-31 · 003
+
+When a reservation should persist but its notification recipient is missing, keep persistence independent from email: validate on the server, show the exact address for review, save only after explicit confirmation, and say the place is reserved only after the database confirms it. Never turn a missing email integration into a fake “sent” message.

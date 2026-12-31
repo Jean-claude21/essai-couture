@@ -1,4 +1,4 @@
 # home
 
-The sample landing page and in-memory reservation demonstration. Visible copy is in `texts.ts`; the
-email entered in the prototype is validated in the browser and never sent or persisted.
+The landing page and reservation flow. Visible copy is in `texts.ts`; addresses are reviewed first,
+validated on the server and stored through the reservation feature. Email sending is not connected.

@@ -33,7 +33,22 @@ export const site: Site = {
   publisher: { name: '', address: '', email: '' },
   host: { name: '', address: '' },
   processors: [],
-  dataUses: [],
+  dataUses: [
+    {
+      what: {
+        fr: 'Adresse e-mail fournie lors de la réservation',
+        en: 'Email address provided when reserving',
+      },
+      why: {
+        fr: 'enregistrer et gérer la réservation',
+        en: 'record and manage the reservation',
+      },
+      kept: {
+        fr: 'dans la base de données du projet, durée à préciser',
+        en: 'in the project database, retention period to be confirmed',
+      },
+    },
+  ],
   cookies: [
     {
       name: 'lang',

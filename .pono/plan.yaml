@@ -19,6 +19,10 @@ phases:
       - id: "p2.2"
         name: "Formulaire de contact"
         state: todo
+      - id: "003"
+        name: "Formulaire de réservation — en attente de l’adresse destinataire"
+        state: done
+        after: ["002"]
   - id: "p3"
     title: "Contenu et confiance"
     exit: "Vrais textes et vraies photos, pages légales, chaque page dans chaque langue choisie."
