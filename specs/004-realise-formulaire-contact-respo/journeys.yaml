@@ -21,13 +21,24 @@ journeys:
       - click: "Enregistrer mon message"
       - see: "Écrivez votre message avant de continuer."
       - shot: "ordinateur-erreur-message-vide"
-  - name: "Contact — adresse invalide sur téléphone"
+  - name: "Contact — adresse invalide sur ordinateur"
+    criteria: [2]
+    steps:
+      - goto: "/contact"
+      - fill: "Votre adresse e-mail"
+        with: "adresse-invalide"
+      - fill: "Votre message"
+        with: "Bonjour, une question sur le cours."
+      - click: "Enregistrer mon message"
+      - see: "Saisissez une adresse e-mail valide."
+      - shot: "ordinateur-erreur-adresse"
+  - name: "Contact — erreur lisible sur téléphone"
     criteria: [2, 4]
     device: phone
     steps:
       - goto: "/contact"
       - fill: "Votre adresse e-mail"
-        with: "adresse-invalide"
+        with: "adresse-invalide-telephone"
       - fill: "Votre message"
         with: "Bonjour, une question sur le cours."
       - click: "Enregistrer mon message"

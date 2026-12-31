@@ -25,3 +25,7 @@ When a reservation should persist but its notification recipient is missing, kee
 ## 2026-12-31 · 004
 
 A contact request can be honestly acknowledged without email: validate on both sides, store the message in a private project database table, and say it was received only after the write succeeds. Keep the no-email limitation explicit near the form and make empty-message and invalid-address errors independently visible and actionable.
+
+## 2026-12-31 · 004 follow-up
+
+Do not use an arbitrary minimum form-completion time to block valid contact messages: fast visitors can then be told to retry even when the database succeeds. Keep the honeypot and server-side field validation, and confirm receipt only after storage succeeds.

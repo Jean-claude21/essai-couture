@@ -1,3 +1,5 @@
-- [x] Créer le formulaire contact, ses validations et états accessibles.
-- [x] Enregistrer les messages en base sans e-mail ni confirmation d’envoi.
-- [ ] Vérifier le parcours visuellement sur ordinateur et téléphone (aucun navigateur de capture disponible dans le sandbox).
+- [x] Créer le formulaire et vérifier les champs et erreurs par test.
+- [x] Enregistrer les messages valides sans e-mail et confirmer seulement après écriture réussie.
+- [x] Adapter les champs et l’action à la largeur d’un téléphone dans la feuille de style responsive.
+- [x] Ajouter à LEARNINGS.md la leçon de la revue sur le faux refus des soumissions rapides.
+- [ ] Vérifier visuellement les erreurs et l’action sur téléphone (pas de navigateur ni d’outil de capture disponible ici).

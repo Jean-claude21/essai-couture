@@ -12,8 +12,6 @@ export function checkContact(
   const data = input as Record<string, unknown>;
   if (typeof data.website === 'string' && data.website.trim())
     return { ok: false, problem: 'spam' };
-  if (typeof data.startedAt !== 'number' || !Number.isFinite(data.startedAt) || Date.now() - data.startedAt < 1500 || data.startedAt > Date.now() + 1000)
-    return { ok: false, problem: 'spam' };
   const email = typeof data.email === 'string' ? data.email.trim() : '';
   const message = typeof data.message === 'string' ? data.message.trim() : '';
 

@@ -57,3 +57,11 @@ Context: Le formulaire de contact doit recueillir une adresse e-mail et un messa
 Decision: Enregistrer les champs validés côté serveur dans une nouvelle table privée; n’intégrer aucun transport d’e-mail; annoncer la réception uniquement après confirmation de l’écriture en base. Exiger une adresse valide et un message non vide, avec des limites de longueur et une protection anti-spam simple.
 
 Why: Le visiteur reçoit un état vrai et utile sans présenter l’enregistrement en base comme un envoi, et les données du formulaire ne sont pas exposées publiquement.
+
+## D-008 — Soumission rapide sans faux refus anti-spam (2026-12-31, 004)
+
+Context: Une vérification précédente a montré que le délai anti-spam de 1,5 seconde renvoyait « Réessayez » même pour un message valide enregistré sans e-mail; un visiteur qui remplit rapidement le formulaire pouvait être refusé.
+
+Decision: Garder le champ anti-robot caché mais supprimer le délai minimal côté formulaire et serveur. Valider et enregistrer immédiatement toute soumission valide, puis annoncer sa réception après confirmation de la base.
+
+Why: Un délai arbitraire confond les visiteurs rapides avec les robots et empêche la confirmation vraie demandée; le champ anti-robot et les validations côté serveur restent en place.

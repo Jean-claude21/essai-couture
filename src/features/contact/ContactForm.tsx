@@ -10,13 +10,12 @@ export function ContactForm() {
   const [message, setMessage] = useState('');
   const [problem, setProblem] = useState<'email' | 'message' | 'unavailable' | 'spam' | null>(null);
   const [saving, setSaving] = useState(false);
-  const [startedAt] = useState(() => Date.now());
   const [received, setReceived] = useState(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
-    const checked = checkContact({ email, message, website: formData.get('website'), startedAt });
+    const checked = checkContact({ email, message, website: formData.get('website') });
     if (!checked.ok) {
       setProblem(checked.problem);
       return;
@@ -29,7 +28,7 @@ export function ContactForm() {
     setProblem(null);
     setSaving(true);
     try {
-      const answer = await saveContact({ data: { ...checked.value, website: formData.get('website'), startedAt } });
+      const answer = await saveContact({ data: { ...checked.value, website: formData.get('website') } });
       if (!answer.ok) {
         setProblem(answer.problem);
         return;
