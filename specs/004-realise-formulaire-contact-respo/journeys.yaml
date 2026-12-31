@@ -1,0 +1,76 @@
+lang: fr
+journeys:
+  - name: "Saisie du message sur ordinateur"
+    criteria: [1]
+    steps:
+      - goto: "/contact"
+      - see: "Votre adresse e-mail"
+      - fill: "Votre adresse e-mail"
+        with: "contact-champs-20261231-1840@example.test"
+      - fill: "Votre message"
+        with: "Bonjour, je souhaite en savoir plus sur le cours."
+      - see: "Aucun e-mail ne sera envoyé."
+      - shot: "ordinateur-champs-remplis"
+  - name: "Réception enregistrée sans envoi d’e-mail"
+    criteria: [3]
+    steps:
+      - goto: "/contact"
+      - fill: "Votre adresse e-mail"
+        with: "contact-recu-20270102@example.test"
+      - fill: "Votre message"
+        with: "Bonjour, je souhaite en savoir plus sur le cours."
+      - click: "Enregistrer mon message"
+      - see: "Votre message a bien été reçu."
+      - see: "Aucun e-mail ne sera envoyé."
+      - shot: "ordinateur-message-recu"
+  - name: "Adresse invalide refusée sur ordinateur"
+    criteria: [2]
+    steps:
+      - goto: "/contact"
+      - fill: "Votre adresse e-mail"
+        with: "adresse-invalide"
+      - fill: "Votre message"
+        with: "Bonjour, une question sur le cours."
+      - click: "Enregistrer mon message"
+      - see: "Saisissez une adresse e-mail valide."
+      - see: "Aucun e-mail ne sera envoyé."
+      - shot: "ordinateur-erreur-adresse"
+  - name: "Message vide refusé sur ordinateur"
+    criteria: [2]
+    steps:
+      - goto: "/contact"
+      - fill: "Votre adresse e-mail"
+        with: "contact-vide-20270102@example.test"
+      - click: "Enregistrer mon message"
+      - see: "Écrivez votre message avant de continuer."
+      - see: "Aucun e-mail ne sera envoyé."
+      - shot: "ordinateur-erreur-message-vide"
+  - name: "Erreurs et action sur téléphone"
+    criteria: [4]
+    device: phone
+    steps:
+      - goto: "/contact"
+      - fill: "Votre adresse e-mail"
+        with: "adresse-invalide"
+      - fill: "Votre message"
+        with: "Bonjour, une question sur le cours."
+      - click: "Enregistrer mon message"
+      - see: "Saisissez une adresse e-mail valide."
+      - see: "Aucun e-mail ne sera envoyé."
+      - shot: "telephone-erreur-adresse-et-action"
+      - fill: "Votre adresse e-mail"
+        with: "contact-telephone-20261231@example.test"
+      - click: "Enregistrer mon message"
+      - see: "Votre message a bien été reçu."
+      - see: "Aucun e-mail ne sera envoyé."
+      - shot: "telephone-message-recu"
+  - name: "Message vide refusé sur téléphone"
+    criteria: [2, 4]
+    device: phone
+    steps:
+      - goto: "/contact"
+      - fill: "Votre adresse e-mail"
+        with: "contact-vide-telephone-20270102@example.test"
+      - click: "Enregistrer mon message"
+      - see: "Écrivez votre message avant de continuer."
+      - shot: "telephone-erreur-message-vide"

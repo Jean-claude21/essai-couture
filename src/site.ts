@@ -48,6 +48,20 @@ export const site: Site = {
         en: 'in the project database, retention period to be confirmed',
       },
     },
+    {
+      what: {
+        fr: 'Adresse e-mail et message du formulaire de contact',
+        en: 'Email address and message from the contact form',
+      },
+      why: {
+        fr: 'conserver la demande dans la base de données du projet',
+        en: 'keep the request in the project database',
+      },
+      kept: {
+        fr: 'dans la base de données du projet, durée à préciser',
+        en: 'in the project database, retention period to be confirmed',
+      },
+    },
   ],
   cookies: [
     {

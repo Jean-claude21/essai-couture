@@ -21,3 +21,27 @@ Responsive checks need distinct phone and desktop journeys that capture the navi
 ## 2026-12-31 · 003
 
 When a reservation should persist but its notification recipient is missing, keep persistence independent from email: validate on the server, show the exact address for review, save only after explicit confirmation, and say the place is reserved only after the database confirms it. Never turn a missing email integration into a fake “sent” message.
+
+## 2026-12-31 · 004
+
+A contact request can be honestly acknowledged without email: validate on both sides, store the message in a private project database table, and say it was received only after the write succeeds. Keep the no-email limitation explicit near the form and make empty-message and invalid-address errors independently visible and actionable.
+
+## 2026-12-31 · 004 follow-up
+
+Do not use an arbitrary minimum form-completion time to block valid contact messages: fast visitors can then be told to retry even when the database succeeds. Keep the honeypot and server-side field validation, and confirm receipt only after storage succeeds.
+
+## 2026-12-31 · 004 follow-up
+
+A journey file alone does not prove a form is reachable: request the exact route on the branch preview, confirm its labeled fields render before input, and keep separate captures for validation and successful receipt on phone and desktop. When browser tooling is unavailable, leave the visual-check task open rather than claiming it passed.
+
+## 2026-12-31 · 004 follow-up
+
+A 200 response can still serve a stale route tree: inspect the HTML and loaded route modules, then compare with a fresh server on a separate port before changing a working form. Keep the person's preview running; report that it needs a restart when its already-loaded router cannot see a route present in the current source.
+
+## 2026-12-31 · 004 browser-error follow-up
+
+A browser-only error can live in the module graph even when server-rendered HTML and unit tests pass. Trace browser console failures to static imports from visible components; Node database drivers belong behind server-function handlers, not in client-reachable modules. Recheck the rendered journey after changing the import boundary. Confirm the emitted browser chunk contains neither the driver nor Node globals.
+
+## 2026-12-31 · 004 validation-review follow-up
+
+A validation journey can time out because its supposedly invalid test value is actually valid; verify test inputs against the same field rules before changing application behavior. Keep the separate phone journey for every visible error state required on a phone.

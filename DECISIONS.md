@@ -49,3 +49,51 @@ Context: La demande veut conserver les adresses dans la base du projet, interdir
 Decision: Valider l’adresse côté serveur, la montrer à vérifier avant confirmation, puis l’enregistrer en base. Ne brancher aucun service d’e-mail; annoncer une place réservée uniquement après enregistrement réussi et préciser qu’aucun e-mail ne part.
 
 Why: Le parcours correspond à la demande sans prétendre avoir envoyé une confirmation ni perdre l’adresse destinée à la réservation.
+
+## D-007 — Messages de contact conservés sans envoi (2026-12-31, 004)
+
+Context: Le formulaire de contact doit recueillir une adresse e-mail et un message, mais aucune adresse destinataire n’a été fournie et la personne demande explicitement de ne pas envoyer d’e-mail.
+
+Decision: Enregistrer les champs validés côté serveur dans une nouvelle table privée; n’intégrer aucun transport d’e-mail; annoncer la réception uniquement après confirmation de l’écriture en base. Exiger une adresse valide et un message non vide, avec des limites de longueur et une protection anti-spam simple.
+
+Why: Le visiteur reçoit un état vrai et utile sans présenter l’enregistrement en base comme un envoi, et les données du formulaire ne sont pas exposées publiquement.
+
+## D-008 — Soumission rapide sans faux refus anti-spam (2026-12-31, 004)
+
+Context: Une vérification précédente a montré que le délai anti-spam de 1,5 seconde renvoyait « Réessayez » même pour un message valide enregistré sans e-mail; un visiteur qui remplit rapidement le formulaire pouvait être refusé.
+
+Decision: Garder le champ anti-robot caché mais supprimer le délai minimal côté formulaire et serveur. Valider et enregistrer immédiatement toute soumission valide, puis annoncer sa réception après confirmation de la base.
+
+Why: Un délai arbitraire confond les visiteurs rapides avec les robots et empêche la confirmation vraie demandée; le champ anti-robot et les validations côté serveur restent en place.
+
+## D-009 — Réception en base prioritaire sur l’absence de destinataire (2026-12-31, 004)
+
+Context: Le critère de revue demande de bloquer la soumission sans destinataire, mais la personne précise ensuite de ne jamais envoyer d’e-mail, de conserver les messages en base et de confirmer leur réception.
+
+Decision: Garder l’enregistrement en base et afficher « message reçu » uniquement après réussite de l’écriture; ne jamais envoyer d’e-mail ni laisser entendre qu’un e-mail a été envoyé. Cette instruction explicite prévaut sur une lecture du critère qui interdirait l’enregistrement.
+
+Why: La réception en base est le résultat demandé par la personne et n’est pas un envoi; aucune adresse destinataire ni aucun transport d’e-mail ne sont nécessaires.
+
+## D-010 — Comparer les réponses des serveurs contact (2026-12-31, 004)
+
+Context: Le serveur sur le port 3001 répondait 404 sur `/contact`; le preview sur 3000 et une instance Vite propre servaient le formulaire SSR avec ses champs et son action.
+
+Decision: Diagnostiquer le HTML et la route rendue avant de modifier le formulaire; garder le preview existant et le code de la route inchangés. Ne pas prendre un serveur tiers/obsolète sur un autre port pour le preview de ce projet.
+
+Why: La route contact fonctionne sur le preview courant et après un démarrage propre; modifier le formulaire n’aurait pas corrigé le serveur 404. L’erreur JavaScript rapportée par le navigateur reste à examiner avec un navigateur réel.
+
+## D-011 — Pilote de base réservé au serveur (2026-12-31, 004)
+
+Context: Le navigateur rapportait « Buffer is not defined » dans le composant Lazy avant de rendre le formulaire. Le module de formulaire importait le serveur de contact, qui importait à son tour le pilote PostgreSQL Node au niveau du module.
+
+Decision: Charger le module de base de données uniquement dans le handler serveur de la fonction de contact; garder la validation et l’écriture testable séparément, sans import du pilote dans le graphe du navigateur.
+
+Why: Le formulaire peut se rendre et collecter les champs dans un navigateur sans polyfill Node, tandis que la persistance reste exécutée côté serveur.
+
+## D-012 — Données de journey réellement invalides (2026-12-31, 004)
+
+Context: Les journeys échouaient à attendre l’erreur d’adresse car `adresse-invalide-20270101@example.test` est une adresse syntaxiquement valide; la validation existante l’acceptait correctement.
+
+Decision: Garder la validation, remplacer cette donnée par `adresse-invalide` et couvrir cette valeur par un test serveur; ajouter sur téléphone une journey distincte qui montre l’erreur de message vide.
+
+Why: La preuve doit exercer le cas annoncé sans transformer un champ valide en refus, et montrer les erreurs lisiblement sur chaque taille d’écran concernée.
