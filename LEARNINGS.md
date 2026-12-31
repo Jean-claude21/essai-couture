@@ -29,3 +29,7 @@ A contact request can be honestly acknowledged without email: validate on both s
 ## 2026-12-31 · 004 follow-up
 
 Do not use an arbitrary minimum form-completion time to block valid contact messages: fast visitors can then be told to retry even when the database succeeds. Keep the honeypot and server-side field validation, and confirm receipt only after storage succeeds.
+
+## 2026-12-31 · 004 follow-up
+
+A journey file alone does not prove a form is reachable: request the exact route on the branch preview, confirm its labeled fields render before input, and keep separate captures for validation and successful receipt on phone and desktop. When browser tooling is unavailable, leave the visual-check task open rather than claiming it passed.

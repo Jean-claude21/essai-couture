@@ -65,3 +65,11 @@ Context: Une vérification précédente a montré que le délai anti-spam de 1,5
 Decision: Garder le champ anti-robot caché mais supprimer le délai minimal côté formulaire et serveur. Valider et enregistrer immédiatement toute soumission valide, puis annoncer sa réception après confirmation de la base.
 
 Why: Un délai arbitraire confond les visiteurs rapides avec les robots et empêche la confirmation vraie demandée; le champ anti-robot et les validations côté serveur restent en place.
+
+## D-009 — Réception en base prioritaire sur l’absence de destinataire (2026-12-31, 004)
+
+Context: Le critère de revue demande de bloquer la soumission sans destinataire, mais la personne précise ensuite de ne jamais envoyer d’e-mail, de conserver les messages en base et de confirmer leur réception.
+
+Decision: Garder l’enregistrement en base et afficher « message reçu » uniquement après réussite de l’écriture; ne jamais envoyer d’e-mail ni laisser entendre qu’un e-mail a été envoyé. Cette instruction explicite prévaut sur une lecture du critère qui interdirait l’enregistrement.
+
+Why: La réception en base est le résultat demandé par la personne et n’est pas un envoi; aucune adresse destinataire ni aucun transport d’e-mail ne sont nécessaires.
