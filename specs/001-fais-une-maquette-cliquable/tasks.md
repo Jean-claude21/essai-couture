@@ -1,0 +1,5 @@
+- [x] Définir la présentation et les textes FR/EN de la maquette.
+- [x] Construire l’offre et le parcours de réservation fictif sans envoi ni persistance.
+- [ ] Vérifier visuellement les vues téléphone/ordinateur et les journeys dans le navigateur (outil de capture et navigateur indisponibles dans cette session).
+- [x] Vérifier les tests, le typecheck et le build.
+- [x] Documenter les choix provisoires et terminer les fichiers de suivi de la spec.

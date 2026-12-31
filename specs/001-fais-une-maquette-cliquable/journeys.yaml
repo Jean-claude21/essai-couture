@@ -1,0 +1,34 @@
+lang: fr
+journeys:
+  - name: "Réserver une place fictive"
+    criteria: [1]
+    steps:
+      - goto: "/"
+      - click: "Réserver ma place"
+      - click: "Commencer la réservation"
+      - fill: "Votre e-mail"
+        with: "demo-20261231@example.test"
+      - click: "Continuer"
+      - see: "Réservation simulée"
+      - see: "aucune place n’a été réservée"
+      - shot: "confirmation-de-reservation"
+  - name: "Vérifier que l’e-mail reste dans la maquette"
+    criteria: [2]
+    steps:
+      - goto: "/"
+      - click: "Réserver ma place"
+      - click: "Commencer la réservation"
+      - see: "votre e-mail ne sera ni envoyé ni conservé"
+      - shot: "notice-sans-envoi"
+      - fill: "Votre e-mail"
+        with: "demo-20261231@example.test"
+      - click: "Continuer"
+      - see: "Votre e-mail n’a pas été envoyé"
+      - shot: "aucune-donnee-conservee"
+  - name: "Voir le prix et le paiement plus tard"
+    criteria: [4]
+    steps:
+      - goto: "/"
+      - see: "49 €"
+      - see: "Paiement plus tard"
+      - shot: "prix-et-paiement"
