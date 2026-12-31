@@ -25,3 +25,11 @@ Context: La vérification a constaté qu’aucune capture ne montrait le parcour
 Decision: Conserver l’interface existante, déjà responsive et organisée autour du système de design partagé, et fournir des journeys séparés avec captures nommées pour téléphone, ordinateur et style. Vérifier le critère d’architecture dans les sources, car une capture d’écran ne peut pas démontrer l’emplacement des styles et textes.
 
 Why: Les critères sont satisfaits par l’implémentation actuelle; le manque portait sur les preuves visibles, pas sur les écrans eux-mêmes.
+
+## D-004 — Preuve des contenus honnêtes (2026-12-31, 001)
+
+Context: Le vérificateur ne pouvait pas établir si le prix de 49 € était inventé à partir d’une capture seule.
+
+Decision: Garder le prix, donné dans la demande du spec, et les textes prudents déjà présents; ajouter une journey qui montre explicitement l’offre marquée comme exemple. Ne pas afficher d’avis, de chiffres d’activité ni de promesse non fournis.
+
+Why: Le tarif est un fait donné par la personne; le reste de la présentation décrit uniquement le cours débutant en ligne et ses détails encore à préciser.

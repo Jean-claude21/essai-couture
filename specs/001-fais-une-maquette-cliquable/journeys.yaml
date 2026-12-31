@@ -58,3 +58,11 @@ journeys:
       - see: "49 €"
       - see: "Paiement plus tard"
       - shot: "prix-et-paiement"
+  - name: "Vérifier l’offre sans promesse inventée"
+    criteria: [5]
+    steps:
+      - goto: "/"
+      - see: "Maquette · contenu d’exemple"
+      - see: "49 €"
+      - see: "Le cours est en ligne et s’adresse aux personnes qui débutent."
+      - shot: "offre-exemple-et-prix"
