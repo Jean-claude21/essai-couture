@@ -1,0 +1,3 @@
+- [x] Créer le formulaire contact, ses validations et états accessibles.
+- [x] Enregistrer les messages en base sans e-mail ni confirmation d’envoi.
+- [ ] Vérifier le parcours visuellement sur ordinateur et téléphone (aucun navigateur de capture disponible dans le sandbox).

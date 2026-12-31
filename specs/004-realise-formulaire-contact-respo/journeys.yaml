@@ -1,0 +1,47 @@
+lang: fr
+journeys:
+  - name: "Contact — réception enregistrée sur ordinateur"
+    criteria: [1, 3]
+    steps:
+      - goto: "/contact"
+      - fill: "Votre adresse e-mail"
+        with: "contact-20261231@example.test"
+      - fill: "Votre message"
+        with: "Bonjour, je souhaite en savoir plus sur le cours."
+      - click: "Enregistrer mon message"
+      - see: "Votre message a bien été reçu."
+      - see: "Aucun e-mail ne sera envoyé."
+      - shot: "ordinateur-message-recu"
+  - name: "Contact — message vide refusé"
+    criteria: [2]
+    steps:
+      - goto: "/contact"
+      - fill: "Votre adresse e-mail"
+        with: "contact-vide-20261231@example.test"
+      - click: "Enregistrer mon message"
+      - see: "Écrivez votre message avant de continuer."
+      - shot: "ordinateur-erreur-message-vide"
+  - name: "Contact — adresse invalide sur téléphone"
+    criteria: [2, 4]
+    device: phone
+    steps:
+      - goto: "/contact"
+      - fill: "Votre adresse e-mail"
+        with: "adresse-invalide"
+      - fill: "Votre message"
+        with: "Bonjour, une question sur le cours."
+      - click: "Enregistrer mon message"
+      - see: "Saisissez une adresse e-mail valide."
+      - shot: "telephone-erreur-adresse"
+  - name: "Contact — formulaire utilisable sur téléphone"
+    criteria: [1, 3, 4]
+    device: phone
+    steps:
+      - goto: "/contact"
+      - fill: "Votre adresse e-mail"
+        with: "telephone-20261231@example.test"
+      - fill: "Votre message"
+        with: "Bonjour, je souhaite en savoir plus sur le cours."
+      - click: "Enregistrer mon message"
+      - see: "Votre message a bien été reçu."
+      - shot: "telephone-message-recu"

@@ -21,3 +21,7 @@ Responsive checks need distinct phone and desktop journeys that capture the navi
 ## 2026-12-31 · 003
 
 When a reservation should persist but its notification recipient is missing, keep persistence independent from email: validate on the server, show the exact address for review, save only after explicit confirmation, and say the place is reserved only after the database confirms it. Never turn a missing email integration into a fake “sent” message.
+
+## 2026-12-31 · 004
+
+A contact request can be honestly acknowledged without email: validate on both sides, store the message in a private project database table, and say it was received only after the write succeeds. Keep the no-email limitation explicit near the form and make empty-message and invalid-address errors independently visible and actionable.

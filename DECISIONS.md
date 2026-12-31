@@ -49,3 +49,11 @@ Context: La demande veut conserver les adresses dans la base du projet, interdir
 Decision: Valider l’adresse côté serveur, la montrer à vérifier avant confirmation, puis l’enregistrer en base. Ne brancher aucun service d’e-mail; annoncer une place réservée uniquement après enregistrement réussi et préciser qu’aucun e-mail ne part.
 
 Why: Le parcours correspond à la demande sans prétendre avoir envoyé une confirmation ni perdre l’adresse destinée à la réservation.
+
+## D-007 — Messages de contact conservés sans envoi (2026-12-31, 004)
+
+Context: Le formulaire de contact doit recueillir une adresse e-mail et un message, mais aucune adresse destinataire n’a été fournie et la personne demande explicitement de ne pas envoyer d’e-mail.
+
+Decision: Enregistrer les champs validés côté serveur dans une nouvelle table privée; n’intégrer aucun transport d’e-mail; annoncer la réception uniquement après confirmation de l’écriture en base. Exiger une adresse valide et un message non vide, avec des limites de longueur et une protection anti-spam simple.
+
+Why: Le visiteur reçoit un état vrai et utile sans présenter l’enregistrement en base comme un envoi, et les données du formulaire ne sont pas exposées publiquement.
