@@ -37,3 +37,7 @@ A journey file alone does not prove a form is reachable: request the exact route
 ## 2026-12-31 · 004 follow-up
 
 A 200 response can still serve a stale route tree: inspect the HTML and loaded route modules, then compare with a fresh server on a separate port before changing a working form. Keep the person's preview running; report that it needs a restart when its already-loaded router cannot see a route present in the current source.
+
+## 2026-12-31 · 004 browser-error follow-up
+
+A browser-only error can live in the module graph even when server-rendered HTML and unit tests pass. Trace browser console failures to static imports from visible components; Node database drivers belong behind server-function handlers, not in client-reachable modules. Recheck the rendered journey after changing the import boundary. Confirm the emitted browser chunk contains neither the driver nor Node globals.

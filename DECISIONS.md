@@ -81,3 +81,11 @@ Context: Le serveur sur le port 3001 répondait 404 sur `/contact`; le preview s
 Decision: Diagnostiquer le HTML et la route rendue avant de modifier le formulaire; garder le preview existant et le code de la route inchangés. Ne pas prendre un serveur tiers/obsolète sur un autre port pour le preview de ce projet.
 
 Why: La route contact fonctionne sur le preview courant et après un démarrage propre; modifier le formulaire n’aurait pas corrigé le serveur 404. L’erreur JavaScript rapportée par le navigateur reste à examiner avec un navigateur réel.
+
+## D-011 — Pilote de base réservé au serveur (2026-12-31, 004)
+
+Context: Le navigateur rapportait « Buffer is not defined » dans le composant Lazy avant de rendre le formulaire. Le module de formulaire importait le serveur de contact, qui importait à son tour le pilote PostgreSQL Node au niveau du module.
+
+Decision: Charger le module de base de données uniquement dans le handler serveur de la fonction de contact; garder la validation et l’écriture testable séparément, sans import du pilote dans le graphe du navigateur.
+
+Why: Le formulaire peut se rendre et collecter les champs dans un navigateur sans polyfill Node, tandis que la persistance reste exécutée côté serveur.

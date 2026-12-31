@@ -1,5 +1,4 @@
 import { createServerFn } from '@tanstack/react-start';
-import { db } from '@/platform/db.ts';
 import { checkContact } from './domain.ts';
 
 export type ContactAnswer =
@@ -8,8 +7,7 @@ export type ContactAnswer =
 
 export async function saveContactMessage(
   input: unknown,
-  persist: (email: string, message: string) => Promise<unknown> = (email, message) =>
-    db().query('insert into contact_messages (email, message) values ($1, $2)', [email, message]),
+  persist: (email: string, message: string) => Promise<unknown>,
 ): Promise<ContactAnswer> {
   const checked = checkContact(input);
   if (!checked.ok) return { ok: false, problem: checked.problem };
@@ -24,4 +22,9 @@ export async function saveContactMessage(
 
 export const saveContact = createServerFn({ method: 'POST' })
   .validator((input: unknown) => input)
-  .handler(({ data }): Promise<ContactAnswer> => saveContactMessage(data));
+  .handler(async ({ data }): Promise<ContactAnswer> => {
+    const { db } = await import('@/platform/db.ts');
+    return saveContactMessage(data, (email, message) =>
+      db().query('insert into contact_messages (email, message) values ($1, $2)', [email, message]),
+    );
+  });
