@@ -6,9 +6,9 @@ phases:
     title: "La maquette"
     exit: "La personne a touché les écrans et dit « oui »."
     specs:
-      - id: "p1.1"
+      - id: "001"
         name: "Maquette à toucher"
-        state: todo
+        state: done
   - id: "p2"
     title: "Le site dans sa première forme"
     exit: "Accueil, pages principales et formulaire de contact, lisibles sur téléphone."

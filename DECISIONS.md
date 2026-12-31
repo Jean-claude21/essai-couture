@@ -1,3 +1,35 @@
 # Decisions
 
 One entry per choice that matters, newest last: « ## D-NNN — title (date, spec) », then context, decision and why.
+
+## D-001 — Maquette sans réservation réelle (2026-12-31, 001)
+
+Context: La personne veut tester l’offre et le geste de réservation avant le vrai code, sans e-mail, paiement, compte ni stockage.
+
+Decision: La page présente le tarif de 49 € et permet de saisir un e-mail pour franchir un parcours local en mémoire, avec une confirmation explicite de simulation. Rien n’est envoyé ni conservé. Le logo, les photos, les textes détaillés du cours et les informations légales restent provisoires.
+
+Why: La maquette montre le geste principal sans transformer des exemples en réservation réelle ni inventer de détails sur le cours.
+
+## D-002 — Univers de patron de couture (2026-12-31, 001)
+
+Context: Le style demandé est clair et chaleureux, avec la couleur #a8324a, pour des personnes qui débutent.
+
+Decision: Utiliser le patron papier et ses tracés comme référence visuelle, un fond ivoire, une surface sable, un accent couture #a8324a et une typographie DM Serif Display / DM Sans embarquée localement. L’illustration de tracés est décorative et dessinée en SVG.
+
+Why: Le patron est un repère concret de la couture et offre une signature spécifique sans réclamer de photo non fournie.
+
+## D-003 — Preuves des critères de la maquette (2026-12-31, 001)
+
+Context: La vérification a constaté qu’aucune capture ne montrait le parcours complet au téléphone ni la comparaison des éléments de style fournis.
+
+Decision: Conserver l’interface existante, déjà responsive et organisée autour du système de design partagé, et fournir des journeys séparés avec captures nommées pour téléphone, ordinateur et style. Vérifier le critère d’architecture dans les sources, car une capture d’écran ne peut pas démontrer l’emplacement des styles et textes.
+
+Why: Les critères sont satisfaits par l’implémentation actuelle; le manque portait sur les preuves visibles, pas sur les écrans eux-mêmes.
+
+## D-004 — Preuve des contenus honnêtes (2026-12-31, 001)
+
+Context: Le vérificateur ne pouvait pas établir si le prix de 49 € était inventé à partir d’une capture seule.
+
+Decision: Garder le prix, donné dans la demande du spec, et les textes prudents déjà présents; ajouter une journey qui montre explicitement l’offre marquée comme exemple. Ne pas afficher d’avis, de chiffres d’activité ni de promesse non fournis.
+
+Why: Le tarif est un fait donné par la personne; le reste de la présentation décrit uniquement le cours débutant en ligne et ses détails encore à préciser.

@@ -1,4 +1,4 @@
 # home
 
-The home page: the site's name and what it is for, from `src/site.ts`. The first specs replace it
-with the real home page.
+The sample landing page and in-memory reservation demonstration. Visible copy is in `texts.ts`; the
+email entered in the prototype is validated in the browser and never sent or persisted.
