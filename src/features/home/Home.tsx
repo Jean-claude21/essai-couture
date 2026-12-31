@@ -1,29 +1,57 @@
 import { useState, type FormEvent } from 'react';
 import { useT } from '@/platform/i18n.ts';
+import { validateReservationEmail } from '@/features/reservation/domain.ts';
+import { reservePlace } from '@/features/reservation/server.ts';
 import { homeTexts } from './texts.ts';
 
-type Step = 'offer' | 'reservation' | 'confirmation';
+type Step = 'offer' | 'reservation' | 'review' | 'confirmation';
+type FormError = 'required' | 'invalid' | 'unavailable' | null;
 
 export function Home() {
   const t = useT(homeTexts);
   const [step, setStep] = useState<Step>('offer');
   const [email, setEmail] = useState('');
-  const [error, setError] = useState(false);
+  const [error, setError] = useState<FormError>(null);
+  const [saving, setSaving] = useState(false);
+  const [savedEmail, setSavedEmail] = useState('');
+  const [saved, setSaved] = useState(false);
 
   function continueReservation(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setError(true);
+    const validation = validateReservationEmail(email);
+    if (!validation.valid) {
+      setError(validation.reason);
       return;
     }
-    setError(false);
-    setEmail('');
-    setStep('confirmation');
+    setEmail(validation.email);
+    setError(null);
+    setStep('review');
+  }
+
+  async function saveReservation() {
+    setSaving(true);
+    setError(null);
+    try {
+      const result = await reservePlace({ data: { email } });
+      if (!result.ok) {
+        setError(result.reason);
+        setStep('reservation');
+        return;
+      }
+      setSavedEmail(email);
+      setSaved(true);
+      setStep('confirmation');
+    } catch {
+      setError('unavailable');
+      setStep('reservation');
+    } finally {
+      setSaving(false);
+    }
   }
 
   function restart() {
     setEmail('');
-    setError(false);
+    setError(null);
     setStep('offer');
   }
 
@@ -76,16 +104,20 @@ export function Home() {
         </div>
       </section>
 
-      <section className="reservation-section" id="inscription" aria-labelledby="reservation-title">
+      <section className="reservation-section" id="inscription" aria-label={t('signupHeading')}>
         {step === 'offer' ? (
           <div className="reservation-intro">
             <p className="section-marker">{t('sampleLabel')}</p>
-            <h2 id="reservation-title">{t('signupHeading')}</h2>
+            <h2>{t('signupHeading')}</h2>
             <p>{t('signupCopy')}</p>
           </div>
         ) : null}
         {step === 'offer' ? (
-          <button className="button button-primary reservation-start" type="button" onClick={() => setStep('reservation')}>
+          <button
+            className="button button-primary reservation-start"
+            type="button"
+            onClick={() => setStep('reservation')}
+          >
             {t('startSignupButton')}
           </button>
         ) : null}
@@ -93,7 +125,7 @@ export function Home() {
           <form className="reservation-form" onSubmit={continueReservation} noValidate>
             <div className="form-heading">
               <p className="section-marker">{t('sampleLabel')}</p>
-              <h2 id="reservation-title">{t('signupHeading')}</h2>
+              <h2>{t('signupHeading')}</h2>
             </div>
             <label htmlFor="reservation-email">{t('emailLabel')}</label>
             <input
@@ -106,24 +138,71 @@ export function Home() {
               value={email}
               onChange={(event) => {
                 setEmail(event.target.value);
-                setError(false);
+                setError(null);
               }}
-              aria-invalid={error}
+              onBlur={() => {
+                if (email && !validateReservationEmail(email).valid) setError('invalid');
+              }}
+              aria-invalid={error === 'required' || error === 'invalid'}
               aria-describedby={error ? 'email-error data-notice' : 'data-notice'}
               required
             />
-            {error ? <p className="form-error" id="email-error" role="alert">{t('emailError')}</p> : null}
-            <button className="button button-primary" type="submit">{t('signupButton')}</button>
-            <p className="data-notice" id="data-notice">{t('sampleDataNotice')}</p>
+            {error ? (
+              <p className="form-error" id="email-error" role="alert">
+                {error === 'required'
+                  ? t('emailRequiredError')
+                  : error === 'invalid'
+                    ? t('emailError')
+                    : t('reservationError')}
+              </p>
+            ) : null}
+            <button className="button button-primary" type="submit" disabled={saving}>
+              {saving ? t('savingButton') : t('signupButton')}
+            </button>
+            <p className="data-notice" id="data-notice">{t('dataNotice')}</p>
           </form>
+        ) : null}
+        {step === 'review' ? (
+          <div className="confirmation" role="group" aria-label={t('reviewTitle')}>
+            <p className="section-marker">{t('sampleLabel')}</p>
+            <h2>{t('reviewTitle')}</h2>
+            <p>{t('reviewEmailLabel')}</p>
+            <p className="confirmation-price" dir="ltr">{email}</p>
+            <p>{t('reviewCopy')}</p>
+            {error ? (
+              <p className="form-error" role="alert">
+                {t('reservationError')}
+              </p>
+            ) : null}
+            <div className="review-actions">
+              <button
+                className="button button-secondary"
+                type="button"
+                onClick={() => setStep('reservation')}
+              >
+                {t('editEmailButton')}
+              </button>
+              <button
+                className="button button-primary"
+                type="button"
+                onClick={saveReservation}
+                disabled={saving}
+              >
+                {saving ? t('savingButton') : t('confirmReservationButton')}
+              </button>
+            </div>
+          </div>
         ) : null}
         {step === 'confirmation' ? (
           <div className="confirmation" role="status" aria-live="polite">
             <p className="section-marker">{t('sampleLabel')}</p>
-            <h2 id="reservation-title">{t('confirmationTitle')}</h2>
+            <h2>{t('confirmationTitle')}</h2>
             <p>{t('confirmationCopy')}</p>
-            <p className="confirmation-price">{t('confirmationPrice')}</p>
-            <button className="button button-secondary" type="button" onClick={restart}>{t('restartButton')}</button>
+            <p className="confirmation-price" dir="ltr">{savedEmail}</p>
+            {saved ? <p>{t('confirmationPrice')}</p> : null}
+            <button className="button button-secondary" type="button" onClick={restart}>
+              {t('restartButton')}
+            </button>
           </div>
         ) : null}
       </section>

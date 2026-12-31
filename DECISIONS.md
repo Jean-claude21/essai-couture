@@ -41,3 +41,11 @@ Context: Les faits disponibles décrivent une seule offre de cours ; ils ne perm
 Decision: Garder une page d’accueil unique avec des sections nommées « Le cours » et « Inscription », accessibles depuis une navigation partagée. Ne pas créer de pages de détails de cours ni de pages légales sans faits éditoriaux et légaux suffisants.
 
 Why: Les liens explicites aident à trouver l’offre et l’action principale tout en restant fidèles aux informations confirmées.
+
+## D-006 — Réservation enregistrée sans notification (2026-12-31, 003)
+
+Context: La demande veut conserver les adresses dans la base du projet, interdire l’envoi d’e-mail et réserver la place, mais aucune adresse destinataire n’a été fournie.
+
+Decision: Valider l’adresse côté serveur, la montrer à vérifier avant confirmation, puis l’enregistrer en base. Ne brancher aucun service d’e-mail; annoncer une place réservée uniquement après enregistrement réussi et préciser qu’aucun e-mail ne part.
+
+Why: Le parcours correspond à la demande sans prétendre avoir envoyé une confirmation ni perdre l’adresse destinée à la réservation.

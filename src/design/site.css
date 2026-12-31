@@ -218,6 +218,10 @@ a { color: var(--accent); text-underline-offset: 4px; }
 .confirmation > p + p { margin-top: var(--space-2); }
 .confirmation .confirmation-price { color: var(--text); font-weight: 700; }
 .confirmation .button { margin-top: var(--space-6); }
+.review-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+.review-actions .button { flex: 1 1 200px; margin-top: 0; }
+.confirmation-price { overflow-wrap: anywhere; }
+.reservation-form .button:disabled, .review-actions .button:disabled { opacity: .65; cursor: wait; }
 .prototype-footer { margin: var(--space-6) 0 0; color: var(--muted); font-size: 13px; text-align: center; }
 .prose h1 { font-size: clamp(30px, 5vw, 44px); }
 .prose h2 { margin-top: 28px; font-size: 18px; }
@@ -290,6 +294,8 @@ a { color: var(--accent); text-underline-offset: 4px; }
   .reservation-start { justify-self: stretch; }
   .reservation-form { width: 100%; }
   .reservation-form .button { justify-self: stretch; }
+  .review-actions { flex-direction: column; }
+  .review-actions .button { width: 100%; }
   .foot { padding: 16px 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
