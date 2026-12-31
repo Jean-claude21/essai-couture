@@ -1,0 +1,46 @@
+lang: fr
+journeys:
+  - name: "Accueil — identifier le cours et son tarif"
+    criteria: [1, 4]
+    device: phone
+    steps:
+      - goto: "/"
+      - see: "Un cours en ligne pensé pour les personnes qui débutent."
+      - see: "49 €"
+      - see: "Paiement plus tard"
+      - shot: "telephone-accueil-cours-prix"
+  - name: "Depuis l’accueil — rejoindre le cours et l’inscription sur téléphone"
+    criteria: [2, 3]
+    device: phone
+    steps:
+      - goto: "/"
+      - see: "Le cours"
+      - see: "Inscription"
+      - click: "Le cours"
+      - see: "Un premier pas en couture"
+      - shot: "telephone-navigation-section-cours"
+      - click: "Inscription"
+      - see: "Réserver une place"
+      - see: "Commencer la réservation"
+      - shot: "telephone-navigation-inscription"
+  - name: "Depuis l’accueil — rejoindre le cours et l’inscription sur ordinateur"
+    criteria: [2, 3]
+    steps:
+      - goto: "/"
+      - see: "Le cours"
+      - see: "Inscription"
+      - click: "Le cours"
+      - see: "Un premier pas en couture"
+      - shot: "ordinateur-navigation-section-cours"
+      - click: "Inscription"
+      - see: "Réserver une place"
+      - see: "Commencer la réservation"
+      - shot: "ordinateur-navigation-inscription"
+  - name: "Accueil — vérifier l’offre sans détail inventé sur ordinateur"
+    criteria: [4]
+    steps:
+      - goto: "/"
+      - see: "Cours en ligne"
+      - see: "Pour débuter"
+      - see: "Le contenu détaillé et les dates restent à préciser."
+      - shot: "ordinateur-contenu-fourni-et-limites"

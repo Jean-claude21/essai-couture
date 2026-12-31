@@ -40,7 +40,7 @@ export function Home() {
               <strong className="price">{t('price')}</strong>
               <span className="payment-note">{t('paymentNote')}</span>
             </div>
-            <a className="button button-primary" href="#reservation">
+            <a className="button button-primary" href="#inscription">
               {t('reserveButton')}
             </a>
           </div>
@@ -60,7 +60,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="offer-section" aria-labelledby="offer-title">
+      <section className="offer-section" id="course" aria-labelledby="offer-title">
         <div className="offer-heading">
           <h2 id="offer-title">{t('offerHeading')}</h2>
           <p>{t('offerCopy')}</p>
@@ -76,7 +76,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="reservation-section" id="reservation" aria-labelledby="reservation-title">
+      <section className="reservation-section" id="inscription" aria-labelledby="reservation-title">
         {step === 'offer' ? (
           <div className="reservation-intro">
             <p className="section-marker">{t('sampleLabel')}</p>

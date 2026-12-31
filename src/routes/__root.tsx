@@ -57,6 +57,10 @@ function Header() {
       <a className="logo" href="/" aria-label={t('home')}>
         {site.name}
       </a>
+      <nav className="main-nav" aria-label={t('mainNavigation')}>
+        <a href="/#course">{t('course')}</a>
+        <a href="/#inscription">{t('signup')}</a>
+      </nav>
       <div className="langs" role="group" aria-label={t('language')}>
         {LANGS.map((value: Lang) => (
           <button
