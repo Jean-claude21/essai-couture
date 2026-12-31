@@ -33,3 +33,7 @@ Do not use an arbitrary minimum form-completion time to block valid contact mess
 ## 2026-12-31 · 004 follow-up
 
 A journey file alone does not prove a form is reachable: request the exact route on the branch preview, confirm its labeled fields render before input, and keep separate captures for validation and successful receipt on phone and desktop. When browser tooling is unavailable, leave the visual-check task open rather than claiming it passed.
+
+## 2026-12-31 · 004 follow-up
+
+A 200 response can still serve a stale route tree: inspect the HTML and loaded route modules, then compare with a fresh server on a separate port before changing a working form. Keep the person's preview running; report that it needs a restart when its already-loaded router cannot see a route present in the current source.

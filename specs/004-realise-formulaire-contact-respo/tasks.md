@@ -2,5 +2,5 @@
 - [x] Enregistrer les messages valides sans e-mail et confirmer seulement après écriture réussie.
 - [x] Adapter les champs et l’action à la largeur d’un téléphone dans la feuille de style responsive.
 - [x] Ajouter à LEARNINGS.md la leçon de la revue sur le faux refus des soumissions rapides.
-- [x] Vérifier le rendu de la route contact sur l’aperçu et enregistrer un message de contrôle dans la base.
+- [x] Comparer la route de l’aperçu existant à une instance neuve : l’ancienne renvoie « Cette page n’existe pas », la neuve affiche les champs et l’action.
 - [ ] Vérifier visuellement les erreurs, le parcours et l’action sur téléphone et ordinateur (outil navigateur/capture absent dans cet environnement).

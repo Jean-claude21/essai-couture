@@ -73,3 +73,11 @@ Context: Le critère de revue demande de bloquer la soumission sans destinataire
 Decision: Garder l’enregistrement en base et afficher « message reçu » uniquement après réussite de l’écriture; ne jamais envoyer d’e-mail ni laisser entendre qu’un e-mail a été envoyé. Cette instruction explicite prévaut sur une lecture du critère qui interdirait l’enregistrement.
 
 Why: La réception en base est le résultat demandé par la personne et n’est pas un envoi; aucune adresse destinataire ni aucun transport d’e-mail ne sont nécessaires.
+
+## D-010 — Comparer les réponses des serveurs contact (2026-12-31, 004)
+
+Context: Le serveur sur le port 3001 répondait 404 sur `/contact`; le preview sur 3000 et une instance Vite propre servaient le formulaire SSR avec ses champs et son action.
+
+Decision: Diagnostiquer le HTML et la route rendue avant de modifier le formulaire; garder le preview existant et le code de la route inchangés. Ne pas prendre un serveur tiers/obsolète sur un autre port pour le preview de ce projet.
+
+Why: La route contact fonctionne sur le preview courant et après un démarrage propre; modifier le formulaire n’aurait pas corrigé le serveur 404. L’erreur JavaScript rapportée par le navigateur reste à examiner avec un navigateur réel.
