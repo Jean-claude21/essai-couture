@@ -1,0 +1,51 @@
+# What the application is for, agreed with the person. Read by Pono and by the agent.
+# The agent never changes this file: the person does, in Pono.
+version: 1
+sheet: signups
+goal:
+  measure: app:signup_rate
+  name: "Inscriptions pour 100 visites"
+  better: up
+  target: 3 # percent
+  days: 7
+must_not_get_worse:
+  - "Aucune nouvelle panne sur l’application en ligne" # pono:faults
+  - "Pas plus de 2 problèmes signalés sur la période" # app:problems
+  - "Les visites ne baissent pas de plus de 40 %" # app:visits
+the_application_counts:
+  - key: visits
+    name: { fr: "Visites", en: "Visits" }
+    unit: count
+    better: up
+    how: "Un total d’arrivées sur l’application : aller d’une page à l’autre ne compte qu’une fois. Sans cookie, sans adresse et sans rien garder d’une personne ; les robots connus ne comptent pas. La fonctionnalité prête « visits » le fait."
+  - key: signups
+    name: { fr: "Inscriptions", en: "Sign-ups" }
+    unit: count
+    better: up
+    how: "Les inscriptions enregistrées dans la base, une par adresse."
+  - key: signup_rate
+    name: { fr: "Inscriptions pour 100 visites", en: "Sign-ups per 100 visits" }
+    unit: share
+    better: up
+    how: "Les inscriptions divisées par les visites de la même période ; pas de chiffre sans visite."
+  - key: problems
+    name: { fr: "Problèmes signalés", en: "Problems reported" }
+    unit: count
+    better: down
+    how: "Les messages envoyés par « Donner mon avis » où la personne a choisi « un problème ». La fonctionnalité prête « feedback » le fait."
+criteria:
+  - { by: person, text: "Le prix de 49 euros doit être clair, et ça doit bien marcher sur téléphone" }
+  - { by: pono, text: "Une inscription arrive et la personne voit qu’elle est notée" }
+  - { by: pono, text: "Ce qui est offert, pour qui et à quel prix se lit sans faire défiler, sur téléphone" }
+  - { by: pono, text: "Tout se lit et s’utilise sur téléphone" }
+  - { by: pono, text: "Tout s’utilise au clavier et se lit bien" }
+  - { by: pono, text: "Aucune promesse, aucun avis et aucun chiffre inventés" }
+tools:
+  - { for: "Mettre en ligne", when: "Avant la première mise en ligne." }
+  - { for: "Savoir d’où viennent les visiteurs", when: "Facultatif : l’application compte déjà ses visites seule." }
+may_change:
+  - "Le titre et la première phrase"
+  - "La place du prix et du bouton"
+  - "Ce que le formulaire demande"
+  - "L’ordre et la longueur de la page"
+  - "Les réponses aux questions qui reviennent"

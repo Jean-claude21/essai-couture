@@ -1,0 +1,63 @@
+# A base method of Pono (spec 015). A person may copy it and write their own.
+version: 1
+id: showcase
+label: Showcase site
+when: Present an activity, a place or a person, and be contacted.
+questions:
+  - Who is it for (the people who will visit it, and the owner)?
+  - Which pages, and what should a visitor do (call, write, come, book elsewhere)?
+  - Which content exists already (texts, photos, logo), and in which languages?
+  - What tone and style (and any site or brand you like)?
+  - What must it avoid?
+phases:
+  - title: The site in its first shape
+    exit: Home, the main pages and a contact form, readable on a phone.
+    specs: [Home and main pages, Contact form]
+  - title: Content and trust
+    exit: Real texts and photos, legal pages, every page in each chosen language.
+    specs: [Real content and photos, Legal pages, Languages]
+  - title: Online
+    exit: The site lives at its address and can be found.
+    specs: [Address and search engines]
+levels:
+  trial:
+    for: See what the site would look like, with sample texts and pictures.
+    leaves_out: The contact form sends nothing yet, and the texts are not the real ones.
+    phases:
+      - title: A site to look at
+        exit: Home and the main pages can be visited on a phone, with sample content marked as such.
+        specs: [Home and main pages with sample content]
+  launch:
+    for: Real visitors read it and get in touch.
+    leaves_out: News, a page the owner edits alone, and visit figures.
+  full:
+    for: The launch, then a site the owner keeps alive alone.
+    leaves_out: Nothing of what was said; each later phase is framed when it comes.
+    adds:
+      - title: The owner updates it
+        exit: The owner changes texts and photos without help.
+        specs: [Owner sign-in, Edit pages and photos]
+      - title: Grow
+        exit: News are published, and the owner knows what brings visitors.
+        specs: [News, Visit figures]
+requirements:
+  - Every page reads well on a phone first.
+spec:
+  criteria: { min: 2, max: 8 }
+  tasks: { min: 1, max: 12 }
+  rules:
+    - Each criterion says what a visitor sees or does, on a phone.
+    - Each task is one change a person can check.
+quality:
+  skills: [impeccable, honest-copy, legal-pages, contact-form, seo]
+  pages: ['/']
+  verify: true
+  passes: 5
+  images: [photos, library, generate]
+review:
+  points:
+    - Which criteria hold, and what the verifier said.
+    - What the plan should change (phases, order, days).
+    - The lesson worth keeping for the next specs.
+    - The next spec of the plan, small enough for one pull request.
+  next: propose

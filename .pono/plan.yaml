@@ -1,0 +1,41 @@
+# The project's roadmap, read by Pono and the agent.
+version: 1
+project: "Essai couture"
+phases:
+  - id: "p1"
+    title: "La maquette"
+    exit: "La personne a touché les écrans et dit « oui »."
+    specs:
+      - id: "p1.1"
+        name: "Maquette à toucher"
+        state: todo
+  - id: "p2"
+    title: "Le site dans sa première forme"
+    exit: "Accueil, pages principales et formulaire de contact, lisibles sur téléphone."
+    specs:
+      - id: "p2.1"
+        name: "Accueil et pages principales"
+        state: todo
+      - id: "p2.2"
+        name: "Formulaire de contact"
+        state: todo
+  - id: "p3"
+    title: "Contenu et confiance"
+    exit: "Vrais textes et vraies photos, pages légales, chaque page dans chaque langue choisie."
+    specs:
+      - id: "p3.1"
+        name: "Vrais textes et vraies photos"
+        state: todo
+      - id: "p3.2"
+        name: "Pages légales"
+        state: todo
+      - id: "p3.3"
+        name: "Langues"
+        state: todo
+  - id: "p4"
+    title: "En ligne"
+    exit: "Le site vit à son adresse et se trouve."
+    specs:
+      - id: "p4.1"
+        name: "Adresse et moteurs de recherche"
+        state: todo
