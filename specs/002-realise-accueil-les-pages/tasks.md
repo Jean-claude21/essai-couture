@@ -1,0 +1,5 @@
+- [x] Créer l’accueil à partir des informations confirmées.
+- [x] Relier les sections du cours et de l’inscription depuis la navigation.
+- [ ] Examiner le rendu visuel desktop et téléphone avec l’outil Pono `look` (outil indisponible dans cette session ; test responsive limité aux journeys prévues et au rendu serveur).
+- [x] Vérifier les textes rendus par le serveur HTTP, les tests, le typecheck et le build.
+- [x] Ajouter la leçon responsive et provenance, mettre à jour le plan et les décisions.

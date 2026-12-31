@@ -4,6 +4,9 @@ import { defineTexts } from './i18n.ts';
 export const shellTexts = defineTexts({
   fr: {
     home: 'Accueil',
+    course: 'Le cours',
+    signup: 'Inscription',
+    mainNavigation: 'Navigation principale',
     language: 'Langue',
     legal: 'Informations légales',
     notFound: 'Cette page n’existe pas.',
@@ -11,6 +14,9 @@ export const shellTexts = defineTexts({
   },
   en: {
     home: 'Home',
+    course: 'The course',
+    signup: 'Sign up',
+    mainNavigation: 'Main navigation',
     language: 'Language',
     legal: 'Legal information',
     notFound: 'This page does not exist.',

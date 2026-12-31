@@ -13,9 +13,9 @@ phases:
     title: "Le site dans sa première forme"
     exit: "Accueil, pages principales et formulaire de contact, lisibles sur téléphone."
     specs:
-      - id: "p2.1"
+      - id: "002"
         name: "Accueil et pages principales"
-        state: todo
+        state: done
       - id: "p2.2"
         name: "Formulaire de contact"
         state: todo

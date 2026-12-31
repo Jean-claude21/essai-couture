@@ -13,3 +13,7 @@ When a verifier cannot see a responsive flow or supplied style, make separate jo
 ## 2026-12-31 · 001 follow-up
 
 A visible price can look unsupported in a screenshot even when it was explicitly supplied in the spec. Check the source request before changing it, document its provenance, and use journeys for visible evidence while verifying architecture in source.
+
+## 2026-12-31 · 002
+
+Responsive checks need distinct phone and desktop journeys that capture the navigation and the action in context, not only the first viewport. Before adding sections or claims, trace every visible detail to the brief or spec; when several content pages are unsupported by the supplied facts, link to clear sections on one page instead.

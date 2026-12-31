@@ -33,3 +33,11 @@ Context: Le vérificateur ne pouvait pas établir si le prix de 49 € était in
 Decision: Garder le prix, donné dans la demande du spec, et les textes prudents déjà présents; ajouter une journey qui montre explicitement l’offre marquée comme exemple. Ne pas afficher d’avis, de chiffres d’activité ni de promesse non fournis.
 
 Why: Le tarif est un fait donné par la personne; le reste de la présentation décrit uniquement le cours débutant en ligne et ses détails encore à préciser.
+
+## D-005 — Navigation entre sections de l’accueil (2026-12-31, 002)
+
+Context: Les faits disponibles décrivent une seule offre de cours ; ils ne permettent pas de créer plusieurs pages de contenu sans inventer des informations.
+
+Decision: Garder une page d’accueil unique avec des sections nommées « Le cours » et « Inscription », accessibles depuis une navigation partagée. Ne pas créer de pages de détails de cours ni de pages légales sans faits éditoriaux et légaux suffisants.
+
+Why: Les liens explicites aident à trouver l’offre et l’action principale tout en restant fidèles aux informations confirmées.
