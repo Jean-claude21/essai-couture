@@ -7,9 +7,9 @@ const migration = readFileSync('migrations/0002_contact_messages.sql', 'utf8');
 const check = (input: Record<string, unknown>) => checkContact(input);
 
 describe('contact message', () => {
-  it('rejects an invalid email and a blank message without attempting storage', async () => {
+  it('rejects the invalid email used by the browser journey and a blank message without attempting storage', async () => {
     const persist = vi.fn();
-    expect(check({ email: 'invalid', message: 'A message' })).toEqual({
+    expect(check({ email: 'adresse-invalide', message: 'A message' })).toEqual({
       ok: false,
       problem: 'email',
     });
@@ -17,7 +17,7 @@ describe('contact message', () => {
       ok: false,
       problem: 'message',
     });
-    await expect(saveContactMessage({ email: 'invalid', message: 'A message' }, persist)).resolves.toEqual({
+    await expect(saveContactMessage({ email: 'adresse-invalide', message: 'A message' }, persist)).resolves.toEqual({
       ok: false,
       problem: 'email',
     });

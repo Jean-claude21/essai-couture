@@ -89,3 +89,11 @@ Context: Le navigateur rapportait « Buffer is not defined » dans le composant 
 Decision: Charger le module de base de données uniquement dans le handler serveur de la fonction de contact; garder la validation et l’écriture testable séparément, sans import du pilote dans le graphe du navigateur.
 
 Why: Le formulaire peut se rendre et collecter les champs dans un navigateur sans polyfill Node, tandis que la persistance reste exécutée côté serveur.
+
+## D-012 — Données de journey réellement invalides (2026-12-31, 004)
+
+Context: Les journeys échouaient à attendre l’erreur d’adresse car `adresse-invalide-20270101@example.test` est une adresse syntaxiquement valide; la validation existante l’acceptait correctement.
+
+Decision: Garder la validation, remplacer cette donnée par `adresse-invalide` et couvrir cette valeur par un test serveur; ajouter sur téléphone une journey distincte qui montre l’erreur de message vide.
+
+Why: La preuve doit exercer le cas annoncé sans transformer un champ valide en refus, et montrer les erreurs lisiblement sur chaque taille d’écran concernée.

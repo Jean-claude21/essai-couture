@@ -41,3 +41,7 @@ A 200 response can still serve a stale route tree: inspect the HTML and loaded r
 ## 2026-12-31 · 004 browser-error follow-up
 
 A browser-only error can live in the module graph even when server-rendered HTML and unit tests pass. Trace browser console failures to static imports from visible components; Node database drivers belong behind server-function handlers, not in client-reachable modules. Recheck the rendered journey after changing the import boundary. Confirm the emitted browser chunk contains neither the driver nor Node globals.
+
+## 2026-12-31 · 004 validation-review follow-up
+
+A validation journey can time out because its supposedly invalid test value is actually valid; verify test inputs against the same field rules before changing application behavior. Keep the separate phone journey for every visible error state required on a phone.
