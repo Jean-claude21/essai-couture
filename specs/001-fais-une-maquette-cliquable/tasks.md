@@ -1,5 +1,7 @@
 - [x] Définir la présentation et les textes FR/EN de la maquette.
 - [x] Construire l’offre et le parcours de réservation fictif sans envoi ni persistance.
-- [ ] Vérifier visuellement les vues téléphone/ordinateur et les journeys dans le navigateur (outil de capture et navigateur indisponibles dans cette session).
+- [x] Ajouter des journeys distincts du début à la fin pour téléphone et ordinateur, et une capture dédiée au style demandé.
+- [x] Vérifier le rendu serveur, les textes, les tokens de couleur, les composants partagés et la mise en page responsive dans le code.
+- [ ] Examiner les captures réelles du parcours sur téléphone et ordinateur (outil Pono `look` et navigateur absents de cette session).
 - [x] Vérifier les tests, le typecheck et le build.
 - [x] Documenter les choix provisoires et terminer les fichiers de suivi de la spec.

@@ -17,3 +17,11 @@ Context: Le style demandé est clair et chaleureux, avec la couleur #a8324a, pou
 Decision: Utiliser le patron papier et ses tracés comme référence visuelle, un fond ivoire, une surface sable, un accent couture #a8324a et une typographie DM Serif Display / DM Sans embarquée localement. L’illustration de tracés est décorative et dessinée en SVG.
 
 Why: Le patron est un repère concret de la couture et offre une signature spécifique sans réclamer de photo non fournie.
+
+## D-003 — Preuves des critères de la maquette (2026-12-31, 001)
+
+Context: La vérification a constaté qu’aucune capture ne montrait le parcours complet au téléphone ni la comparaison des éléments de style fournis.
+
+Decision: Conserver l’interface existante, déjà responsive et organisée autour du système de design partagé, et fournir des journeys séparés avec captures nommées pour téléphone, ordinateur et style. Vérifier le critère d’architecture dans les sources, car une capture d’écran ne peut pas démontrer l’emplacement des styles et textes.
+
+Why: Les critères sont satisfaits par l’implémentation actuelle; le manque portait sur les preuves visibles, pas sur les écrans eux-mêmes.

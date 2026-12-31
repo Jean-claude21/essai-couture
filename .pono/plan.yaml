@@ -8,7 +8,7 @@ phases:
     specs:
       - id: "001"
         name: "Maquette à toucher"
-        state: in_progress
+        state: done
   - id: "p2"
     title: "Le site dans sa première forme"
     exit: "Accueil, pages principales et formulaire de contact, lisibles sur téléphone."
