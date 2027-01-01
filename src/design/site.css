@@ -223,9 +223,7 @@ a { color: var(--accent); text-underline-offset: 4px; }
 .reservation-intro { max-width: 430px; }
 .reservation-section .section-marker { margin-bottom: var(--space-3); }
 .reservation-section h2 { font-size: clamp(30px, 3vw, 38px); }
-.reservation-start { justify-self: end; min-width: 220px; }
 .reservation-form { display: grid; gap: var(--space-3); max-width: 440px; }
-.form-heading { margin-bottom: var(--space-2); }
 .reservation-form label { font-size: 14px; font-weight: 700; }
 .reservation-form input {
   width: 100%;
@@ -368,7 +366,6 @@ a { color: var(--accent); text-underline-offset: 4px; }
   .price-line .button { flex: 1 1 100%; }
   .offer-section { grid-template-columns: 1fr; gap: 28px; margin-top: 56px; padding: 32px 0; }
   .reservation-section { grid-template-columns: 1fr; gap: 24px; margin-top: 56px; padding: 28px 20px; }
-  .reservation-start { justify-self: stretch; }
   .reservation-form { width: 100%; }
   .reservation-form .button { justify-self: stretch; }
   .review-actions { flex-direction: column; }

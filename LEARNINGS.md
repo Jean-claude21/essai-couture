@@ -85,3 +85,7 @@ When the person answers a question a criterion was waiting on, rewrite that crit
 ## 2027-01-01 · 010
 
 Real-database tests skip without `TEST_DATABASE_URL`: run them with `TEST_DATABASE_URL="$DATABASE_URL"` (each test gets its own schema, then drops it) and check the count of tests, so a skip is not mistaken for a pass. To prove the figures as Pono reads them, mock `db()` with `vi.mock('@/platform/db.ts')` onto the test database and call `answerFigures` with the project's own `src/figures.ts`: keys, totals, period limits and "totals only" are checked in one place. Check `/api/arrival` on a built server with curl: it answers 204 to everyone, so read `visit_hours` to see what was really counted, then remove the test hour.
+
+## 2027-01-01 · 012
+
+For a conversion goal, first count the gestures between the main button and a saved record in the code: an intermediate button that reveals a field asks nothing and is the cheapest step to remove, without touching texts or counting. Pono's look tool refuses `/#anchor`; a full-page capture of `/` already shows the bottom section. A server render test (`renderToString(createElement(Home))`) proves what a visitor sees first without a browser.

@@ -217,3 +217,11 @@ Context: La page disait « ne mesure pas ses visites » et « pas de formulaire 
 Decision: « Mesure d’audience » dit toujours le compte interne (un total par heure, rien d’une personne, robots et « ne pas suivre » exclus), puis l’outil d’audience seulement s’il est donné, sinon qu’aucune page vue n’est transmise. « Avis » dit ce qui part et vers qui ; l’usage et la durée (douze mois) sont dans `dataUses`, comme le README de « feedback » le demande. Une section « Chiffres du site » dit que Pono ne lit que des totaux. Neon héberge aussi les avis et les totaux de visites.
 
 Why: La page dit ce que fait le code, et un test refuse les deux anciennes phrases.
+
+## D-028 — Essai 1/6 : le formulaire de réservation est ouvert d’emblée (2027-01-01, 012)
+
+Context: Le but est « Inscriptions pour 100 visites » à 3 % sur 7 jours (lu : 1,4 %). C’est le premier essai : aucun essai précédent n’est à écarter. Dans le code, réserver demandait quatre gestes : « Réserver ma place » (lien vers le bas de la page), puis « Commencer la réservation », qui seul faisait apparaître le champ e-mail, puis « Vérifier mon e-mail », puis « Confirmer ma réservation ». Le visiteur venu du bouton du haut arrivait sur un second bouton, pas sur un champ.
+
+Decision: Une seule amélioration : le champ « Votre e-mail » et son bouton sont affichés dès l’arrivée, à côté du titre « Réserver une place » ; l’étape « Commencer la réservation » disparaît (« Réserver une autre place » revient aussi au formulaire). La vérification de l’adresse, la confirmation, les textes, le prix et le comptage (`src/figures.ts`, `features/reservation/`) ne changent pas.
+
+Why: Une étape qui ne demande rien et n’apprend rien au visiteur est la friction la plus nette du parcours, et « Ce que le formulaire demande » est dans ce que la personne permet de changer. Le retrait ne touche ni aux mots (aucune promesse ajoutée) ni à la façon de compter. Un changement du chiffre après cet essai ne prouvera pas à lui seul qu’il en est la cause.

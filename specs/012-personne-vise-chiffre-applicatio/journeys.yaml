@@ -1,0 +1,40 @@
+lang: fr
+journeys:
+  - name: "Le champ e-mail est ouvert d’emblée"
+    criteria: [1]
+    device: phone
+    steps:
+      - goto: /
+      - click: "Réserver ma place"
+      - see: "Votre e-mail"
+      - see: "Vérifier mon e-mail"
+      - shot: "formulaire ouvert"
+  - name: "Une réservation est toujours notée"
+    criteria: [2]
+    device: phone
+    steps:
+      - goto: /
+      - fill: "Votre e-mail"
+        with: "essai-012-20270101@example.test"
+      - click: "Vérifier mon e-mail"
+      - see: "Vérifiez votre adresse"
+      - click: "Confirmer ma réservation"
+      - see: "Votre place est réservée"
+      - shot: "réservation notée"
+  - name: "Erreurs, modification et anglais comme avant"
+    criteria: [3]
+    steps:
+      - goto: /
+      - click: "Vérifier mon e-mail"
+      - see: "Saisissez votre adresse e-mail."
+      - shot: "erreur champ vide"
+      - fill: "Votre e-mail"
+        with: "essai-012-bis@example.test"
+      - click: "Vérifier mon e-mail"
+      - click: "Modifier l’adresse"
+      - see: "Votre e-mail"
+      - shot: "retour au formulaire"
+      - click: "EN"
+      - see: "Your email"
+      - see: "Check my email"
+      - shot: "formulaire en anglais"
