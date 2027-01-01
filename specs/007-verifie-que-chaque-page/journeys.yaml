@@ -1,6 +1,6 @@
 lang: en
 journeys:
-  - name: "FR/EN choice keeps the page, on a phone: home, contact, legal notice"
+  - name: "Language switch 1"
     criteria: [1]
     device: phone
     steps:
@@ -19,7 +19,7 @@ journeys:
       - click: "FR"
       - see: "Mentions légales"
       - shot: "notice-after-fr-phone"
-  - name: "FR/EN choice keeps the page, on a phone: privacy and 404"
+  - name: "Language switch 2"
     criteria: [1]
     device: phone
     steps:
@@ -36,7 +36,7 @@ journeys:
       - click: "EN"
       - see: "This page does not exist."
       - shot: "404-en-phone"
-  - name: "Reservation in English on a phone: errors and email notice"
+  - name: "Reservation errors"
     criteria: [2, 3]
     device: phone
     steps:
@@ -55,7 +55,7 @@ journeys:
       - click: "See the privacy page"
       - see: "Who handles your data"
       - shot: "reservation-privacy-link-en-phone"
-  - name: "Reservation in English on a phone: review and confirmation"
+  - name: "Reservation confirmed"
     criteria: [2]
     device: phone
     steps:
@@ -71,7 +71,7 @@ journeys:
       - see: "Your place is reserved"
       - see: "On this trial site, no payment will be requested."
       - shot: "reservation-confirmed-en-phone"
-  - name: "Contact in English on a phone: errors and confirmation"
+  - name: "Contact confirmed"
     criteria: [2, 3]
     device: phone
     steps:
@@ -91,7 +91,7 @@ journeys:
       - shot: "contact-received-and-email-notice-en-phone"
       - click: "See the privacy page"
       - see: "Who handles your data"
-  - name: "Home and legal pages in English say only what the French says"
+  - name: "English pages"
     criteria: [4]
     device: phone
     steps:
@@ -110,7 +110,7 @@ journeys:
       - see: "“lang”: keep the language chosen with the FR / EN buttons, set only if you use them, for one year (365 days)."
       - see: "You can also contact the data protection authority of your country."
       - shot: "privacy-en-phone"
-  - name: "French version for comparison, on a phone: reservation email sentence and confirmation"
+  - name: "French reservation"
     criteria: [4]
     device: phone
     steps:
@@ -128,7 +128,7 @@ journeys:
       - see: "Votre adresse est conservée dans la base de données du projet. Aucun e-mail ne vous sera envoyé."
       - see: "Le cours est affiché à 49 €. Sur ce site d’essai, aucune somme ne sera demandée."
       - shot: "reservation-confirmed-fr-phone"
-  - name: "French version for comparison, on a phone: contact email sentence and confirmation"
+  - name: "French contact"
     criteria: [4]
     device: phone
     steps:
