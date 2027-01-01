@@ -1,0 +1,34 @@
+lang: fr
+journeys:
+  - name: "Un seul bouton enregistre la réservation"
+    criteria: [1]
+    device: phone
+    steps:
+      - goto: /
+      - click: "Réserver ma place"
+      - fill: "Votre e-mail"
+        with: "essai-014-20270101@example.test"
+      - shot: "e-mail saisi"
+      - click: "Confirmer ma réservation"
+      - see: "Votre place est réservée"
+      - see: "essai-014-20270101@example.test"
+      - shot: "réservation notée"
+  - name: "Erreurs, nouvelle réservation et anglais comme avant"
+    criteria: [3]
+    steps:
+      - goto: /
+      - click: "Confirmer ma réservation"
+      - see: "Saisissez votre adresse e-mail."
+      - shot: "erreur champ vide"
+      - fill: "Votre e-mail"
+        with: "pas-une-adresse"
+      - click: "Confirmer ma réservation"
+      - see: "Vérifiez le format de votre adresse e-mail."
+      - shot: "erreur format"
+      - fill: "Votre e-mail"
+        with: "essai-014-bis-20270101@example.test"
+      - click: "Confirmer ma réservation"
+      - click: "Réserver une autre place"
+      - click: "EN"
+      - see: "Confirm my reservation"
+      - shot: "formulaire en anglais"
