@@ -51,3 +51,7 @@ phases:
       - id: "010"
         name: "Compter : Visites, Inscriptions pour 100 visites, Problèmes signalés"
         state: done
+      - id: "012"
+        name: "Inscriptions pour 100 visites : vers 3 % (essai 1/6) — formulaire de réservation ouvert d’emblée"
+        state: done
+        after: ["010"]

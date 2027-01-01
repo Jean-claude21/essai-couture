@@ -6,12 +6,12 @@ import { homeTexts } from './texts.ts';
 
 const LESSONS = ['lesson1', 'lesson2', 'lesson3', 'lesson4', 'lesson5', 'lesson6'] as const;
 
-type Step = 'offer' | 'reservation' | 'review' | 'confirmation';
+type Step = 'reservation' | 'review' | 'confirmation';
 type FormError = 'required' | 'invalid' | 'unavailable' | null;
 
 export function Home() {
   const t = useT(homeTexts);
-  const [step, setStep] = useState<Step>('offer');
+  const [step, setStep] = useState<Step>('reservation');
   const [email, setEmail] = useState('');
   const [error, setError] = useState<FormError>(null);
   const [saving, setSaving] = useState(false);
@@ -54,7 +54,7 @@ export function Home() {
   function restart() {
     setEmail('');
     setError(null);
-    setStep('offer');
+    setStep('reservation');
   }
 
   return (
@@ -123,28 +123,20 @@ export function Home() {
       </section>
 
       <section className="reservation-section" id="inscription" aria-label={t('signupHeading')}>
-        {step === 'offer' ? (
+        {step === 'reservation' ? (
           <div className="reservation-intro">
             <p className="section-marker">{t('sampleLabel')}</p>
-            <h2>{t('signupHeading')}</h2>
+            <h2 id="reservation-title">{t('signupHeading')}</h2>
             <p>{t('signupCopy')}</p>
           </div>
         ) : null}
-        {step === 'offer' ? (
-          <button
-            className="button button-primary reservation-start"
-            type="button"
-            onClick={() => setStep('reservation')}
-          >
-            {t('startSignupButton')}
-          </button>
-        ) : null}
         {step === 'reservation' ? (
-          <form className="reservation-form" onSubmit={continueReservation} noValidate>
-            <div className="form-heading">
-              <p className="section-marker">{t('sampleLabel')}</p>
-              <h2>{t('signupHeading')}</h2>
-            </div>
+          <form
+            className="reservation-form"
+            onSubmit={continueReservation}
+            aria-labelledby="reservation-title"
+            noValidate
+          >
             <label htmlFor="reservation-email">{t('emailLabel')}</label>
             <input
               id="reservation-email"
