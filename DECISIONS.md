@@ -129,3 +129,19 @@ Context: Chaque formulaire doit dire à quoi sert l’adresse e-mail, avec un li
 Decision: Réécrire la phrase existante sous le formulaire de réservation et la déplacer sous le bouton du formulaire de contact : usage précis, conservation jusqu’à la fin de l’essai, aucun e-mail envoyé, puis le lien « Voir la confidentialité ».
 
 Why: Une seule phrase par formulaire, au moment où la personne écrit son adresse, évite deux messages redondants et donne le chemin vers le détail.
+
+## D-017 — Un lieu de prestataire s’écrit dans chaque langue (2027-01-01, 007)
+
+Context: La revue des pages en anglais n’a trouvé qu’un texte français : « Neon, Inc. (Francfort, Allemagne) » sur la confidentialité, car `country` était un seul texte dans `src/site.ts`. Les fonctionnalités prêtes (e-mails, paiements) écrivent aussi `country` comme un seul texte.
+
+Decision: `country` accepte un texte ou `{ fr, en }`; celui de Neon devient `{ fr: 'Francfort, Allemagne', en: 'Frankfurt, Germany' }`. Le test `tests/languages.test.ts` exige, pour ce projet, un lieu vide ou donné dans les deux langues.
+
+Why: C’est le même fait, traduit, sans rien ajouter; garder les deux formes évite de casser les fonctionnalités prêtes, et le test oblige à traduire un lieu ajouté plus tard.
+
+## D-018 — Le choix FR/EN reste un cookie et recharge la même adresse (2027-01-01, 007)
+
+Context: Le choix de langue doit garder la page en cours. Il pose le cookie « lang » puis recharge la page; les adresses n’ont pas de préfixe de langue.
+
+Decision: Garder ce fonctionnement (même adresse, même page, y compris la 404 et l’ancre), sans créer d’adresses `/en/…`. Un test vérifie que le choix recharge la page au lieu de renvoyer à l’accueil.
+
+Why: Il remplit déjà le critère; des adresses par langue changeraient toutes les routes et le référencement, à décider avec la phase « En ligne » si la personne le veut.

@@ -53,3 +53,7 @@ When a person approves real content, look for every existing text it contradicts
 ## 2027-01-01 · 006
 
 Legal facts come in two layers: what the person gives (publisher, host, retention) and what only the code can tell (cookie name and max-age, whether visits are measured, where errors go, which forms exist). Read the second in the source, not in the starter's defaults, and test both pages in both languages against the project's own `site.ts`. When a required-by-starter fact such as an address is missing, show the page without it rather than inventing it, and list it in the spec as still to ask.
+
+## 2027-01-01 · 007
+
+A language review must read the rendered pages, not only the `texts.ts` files: every key had both languages, yet a single-language fact in `site.ts` (a city name) showed in French on the English privacy page. Render each page with `Cookie: lang=en` from a built server on a spare port (the preview's Vite lock forbids a second dev server) and search for French letters and words. Guard it with a content test that compares keys, refuses empty values, checks that figures and addresses in English exist in French, and asks every shown fact of `site.ts` in both languages. Sample addresses in placeholders are translated, not facts: exclude them. Never `pkill -f` a pattern that your own shell command contains.

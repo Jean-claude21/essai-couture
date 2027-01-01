@@ -152,7 +152,10 @@ export function legalSections(
           ...site.processors.map((s) =>
             format(fr ? '{name}{where} : {purpose}.' : '{name}{where}: {purpose}.', {
               name: s.name,
-              where: s.country ? ` (${s.country})` : '',
+              where: (() => {
+                const where = typeof s.country === 'string' ? s.country : s.country[lang];
+                return where ? ` (${where})` : '';
+              })(),
               purpose: s.purpose[lang],
             }),
           ),

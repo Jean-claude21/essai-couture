@@ -1,0 +1,92 @@
+lang: en
+journeys:
+  - name: "FR/EN choice keeps the page, on a phone: home, contact, legal notice"
+    criteria: [1]
+    device: phone
+    steps:
+      - goto: /
+      - see: "Sewing, one first stitch at a time."
+      - click: "FR"
+      - see: "La couture, un premier point à la fois."
+      - goto: /contact
+      - click: "EN"
+      - see: "Write to us"
+      - click: "FR"
+      - see: "Écrivez-nous"
+      - goto: /legal/notice
+      - click: "EN"
+      - see: "Legal notice"
+      - click: "FR"
+      - see: "Mentions légales"
+      - shot: "notice-after-fr-phone"
+  - name: "FR/EN choice keeps the page, on a phone: privacy and 404"
+    criteria: [1]
+    device: phone
+    steps:
+      - goto: /legal/privacy
+      - see: "Who handles your data"
+      - click: "FR"
+      - see: "Qui traite vos données"
+      - click: "EN"
+      - see: "Who handles your data"
+      - goto: /page-absente
+      - see: "This page does not exist."
+      - click: "FR"
+      - see: "Cette page n’existe pas."
+      - click: "EN"
+      - see: "This page does not exist."
+      - shot: "404-en-phone"
+  - name: "Reservation in English on a phone: errors, review, confirmation"
+    criteria: [2, 3]
+    device: phone
+    steps:
+      - goto: /
+      - see: "Trial site: this course is not for sale and no payment will be requested."
+      - click: "Start reservation"
+      - click: "Check my email"
+      - see: "Enter your email address."
+      - see: "See the privacy page"
+      - fill: "Your email"
+        with: "adresse-invalide"
+      - click: "Check my email"
+      - see: "Check the format of your email address."
+      - fill: "Your email"
+        with: "reservation-en-20270101@example.test"
+      - click: "Check my email"
+      - see: "Check your address"
+      - click: "Confirm my reservation"
+      - see: "Your place is reserved"
+      - see: "On this trial site, no payment will be requested."
+      - shot: "reservation-confirmed-en-phone"
+  - name: "Contact in English on a phone: errors and confirmation"
+    criteria: [2, 3]
+    device: phone
+    steps:
+      - goto: /contact
+      - see: "Trial site: this course is not for sale and no payment will be requested."
+      - click: "Save my message"
+      - see: "Enter a valid email address."
+      - fill: "Your email address"
+        with: "contact-en-20270101@example.test"
+      - click: "Save my message"
+      - see: "Write your message before continuing."
+      - fill: "Your message"
+        with: "Hello, is the course suitable for a first machine?"
+      - click: "Save my message"
+      - see: "Your message has been received."
+      - see: "Your email address is recorded with your message in the project database"
+      - click: "See the privacy page"
+      - see: "Who handles your data"
+      - shot: "contact-privacy-en-phone"
+  - name: "Legal pages in English say only what the French says"
+    criteria: [4]
+    device: phone
+    steps:
+      - goto: /legal/notice
+      - see: "Self-employed activity."
+      - see: "Contact: contact@kete.digital"
+      - shot: "notice-en-phone"
+      - goto: /legal/privacy
+      - see: "Neon, Inc. (Frankfurt, Germany)"
+      - see: "Kept until the end of the site trial, or earlier on simple request to contact@kete.digital."
+      - shot: "privacy-en-phone"
