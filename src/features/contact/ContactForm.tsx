@@ -96,10 +96,12 @@ export function ContactForm() {
           {problem === 'message' ? <p className="contact-error" id="contact-message-error" role="alert">{t('messageError')}</p> : null}
         </div>
         {problem === 'unavailable' || problem === 'spam' ? <p className="contact-error" role="alert">{t(problem)}</p> : null}
-        <p className="contact-data-use">{t('dataUse')}</p>
         <button className="button button-primary contact-submit" type="submit" disabled={saving}>
           {saving ? t('saving') : t('send')}
         </button>
+        <p className="contact-data-use">
+          {t('dataUse')} <a href="/legal/privacy">{t('privacyLink')}</a>
+        </p>
         {received ? <p className="contact-success" role="status" aria-live="polite">{t('received')}</p> : null}
       </form>
     </section>

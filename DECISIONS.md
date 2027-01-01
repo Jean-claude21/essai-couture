@@ -113,3 +113,19 @@ Context: La personne demande en haut de chaque page « Site d’essai : ce cours
 Decision: Afficher la phrase dans une bande pleine largeur au-dessus de l’en-tête commun (donc sur toutes les pages, y compris contact et 404), en français et en anglais. Garder le prix de 49 € donné dans le brief, mais retirer toute mention de paiement futur; la confirmation de réservation rappelle qu’aucune somme ne sera demandée.
 
 Why: Deux phrases contradictoires sur l’argent tromperaient le visiteur; la consigne la plus récente de la personne l’emporte.
+
+## D-015 — Pages légales sans adresse non fournie (2027-01-01, 006)
+
+Context: La personne a fourni et approuvé éditeur (Kete, kete.digital, indépendant), contact, hébergeur (Netlify, Inc.), base (Neon, Inc., Francfort) et durée de conservation, mais aucune adresse postale, ni pour elle ni pour l’hébergeur. Le module légal du kit n’ouvrait les mentions légales qu’avec ces deux adresses.
+
+Decision: Publier les mentions légales et la confidentialité avec les faits donnés; une adresse s’affiche seulement si elle est dans `src/site.ts`, elle ne bloque plus la page. Les conditions d’utilisation, non demandées, ne s’affichent que si `site.terms` vaut `true`. La confidentialité dit aussi, d’après le code : le cookie « lang » (un an, déposé seulement au choix FR/EN), la mesure des visites (aucune tant que l’outil n’est pas branché, lue au moment même), l’absence de formulaire d’avis et les erreurs techniques transmises à Pono sans ce qui a été écrit. La date s’écrit « 1er janvier 2027 ».
+
+Why: La personne a approuvé ces pages; inventer une adresse, même publique, est interdit, et bloquer toute la page faute d’adresse laisserait le site sans information légale. L’adresse de l’éditeur reste à demander : la loi française la demande à un professionnel.
+
+## D-016 — Phrase d’usage de l’e-mail sous chaque formulaire (2027-01-01, 006)
+
+Context: Chaque formulaire doit dire à quoi sert l’adresse e-mail, avec un lien vers la confidentialité.
+
+Decision: Réécrire la phrase existante sous le formulaire de réservation et la déplacer sous le bouton du formulaire de contact : usage précis, conservation jusqu’à la fin de l’essai, aucun e-mail envoyé, puis le lien « Voir la confidentialité ».
+
+Why: Une seule phrase par formulaire, au moment où la personne écrit son adresse, évite deux messages redondants et donne le chemin vers le détail.

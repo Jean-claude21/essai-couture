@@ -6,7 +6,7 @@ export const contactTexts = defineTexts({
     pageDescription: 'Écrivez à propos du cours de couture en ligne pour débutants.',
     title: 'Écrivez-nous',
     websiteTrap: 'Site web',
-    introduction: 'Écrivez votre adresse e-mail et votre message. Ils seront conservés dans la base du projet; aucun e-mail ne sera envoyé.',
+    introduction: 'Écrivez votre adresse e-mail et votre message. Ils seront conservés dans la base du projet ; aucun e-mail ne sera envoyé.',
     email: 'Votre adresse e-mail',
     emailPlaceholder: 'vous@exemple.fr',
     message: 'Votre message',
@@ -17,7 +17,8 @@ export const contactTexts = defineTexts({
     messageError: 'Écrivez votre message avant de continuer.',
     unavailable: 'Le message n’a pas pu être enregistré. Réessayez.',
     spam: 'Veuillez patienter un instant avant de réessayer.',
-    dataUse: 'Votre adresse e-mail et votre message sont conservés dans la base de données du projet pour permettre le suivi de votre demande. Aucun e-mail ne sera envoyé.',
+    dataUse: 'Votre adresse e-mail est enregistrée avec votre message dans la base du projet, seulement pour savoir qui a écrit, jusqu’à la fin de l’essai du site. Aucun e-mail ne sera envoyé.',
+    privacyLink: 'Voir la confidentialité',
   },
   en: {
     pageTitle: 'Contact — Essai couture',
@@ -35,6 +36,7 @@ export const contactTexts = defineTexts({
     messageError: 'Write your message before continuing.',
     unavailable: 'The message could not be saved. Please try again.',
     spam: 'Please wait a moment before trying again.',
-    dataUse: 'Your email address and message are kept in the project database so the request can be followed up. No email will be sent.',
+    dataUse: 'Your email address is recorded with your message in the project database, only to know who wrote, until the end of the site trial. No email will be sent.',
+    privacyLink: 'See the privacy page',
   },
 });

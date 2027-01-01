@@ -9,12 +9,14 @@ export const legalTexts = defineTexts({
     privacy: 'Confidentialité',
     terms: 'Conditions d’utilisation',
     updated: 'Mis à jour le {date}',
+    seePrivacy: 'Voir la confidentialité : les données enregistrées et vos droits',
   },
   en: {
     notice: 'Legal notice',
     privacy: 'Privacy',
     terms: 'Terms of use',
     updated: 'Updated on {date}',
+    seePrivacy: 'See the privacy page: the data recorded and your rights',
   },
 });
 
@@ -23,7 +25,7 @@ export interface Section {
   lines: string[];
 }
 
-/** The content of a page, from the facts only. */
+/** The content of a page, from the facts only: a fact not given is not said. */
 export function legalSections(
   page: LegalPage,
   site: Site,
@@ -31,17 +33,28 @@ export function legalSections(
   audience: Audience | null = null,
 ): Section[] {
   const fr = lang === 'fr';
-  const p = site.publisher;
+  const p = { name: site.publisher.name, email: site.publisher.email, address: site.publisher.address };
+  const { website, status } = site.publisher;
+  const notes: Section[] = site.notes?.length
+    ? [{ title: fr ? 'Site d’essai' : 'Trial site', lines: site.notes.map((note) => note[lang]) }]
+    : [];
   if (page === 'notice')
     return [
+      ...notes,
       {
         title: fr ? 'Éditeur' : 'Publisher',
-        lines: [p.name, p.address, format(fr ? 'Contact : {email}' : 'Contact: {email}', p)],
+        lines: [
+          website ? `${p.name} (${website})` : p.name,
+          status?.[lang] ?? '',
+          p.address,
+          format(fr ? 'Contact : {email}' : 'Contact: {email}', p),
+        ],
       },
       { title: fr ? 'Hébergeur' : 'Host', lines: [site.host.name, site.host.address] },
     ];
   if (page === 'privacy')
     return [
+      ...notes,
       {
         title: fr ? 'Qui traite vos données' : 'Who handles your data',
         lines: [
@@ -57,7 +70,7 @@ export function legalSections(
         title: fr ? 'Données collectées' : 'Data collected',
         lines: site.dataUses.length
           ? site.dataUses.map((use) =>
-              format(fr ? '{what} : {why} ; gardées {kept}.' : '{what}: {why}; kept {kept}.', {
+              format(fr ? '{what} : {why}. Durée de conservation : {kept}.' : '{what}: {why}. Kept {kept}.', {
                 what: use.what[lang],
                 why: use.why[lang],
                 kept: use.kept[lang],
@@ -71,28 +84,46 @@ export function legalSections(
                   : 'This site collects no personal data.',
               ],
       },
-      // Said by the application itself as soon as it counts its visits.
-      ...(audience
-        ? [
-            {
-              title: fr ? 'Mesure d’audience' : 'Audience measurement',
-              lines: [
-                format(
-                  fr
-                    ? 'Pour savoir quelles pages sont lues, ce site envoie chaque page vue à {name} ({host}), sans cookie et sans rien garder dans votre navigateur.'
-                    : 'To know which pages are read, this site tells each page seen to {name} ({host}), without a cookie and without keeping anything in your browser.',
-                  { ...audience },
-                ),
+      // Said by the application itself: whether this version counts its visits is read at run time.
+      {
+        title: fr ? 'Mesure d’audience' : 'Audience measurement',
+        lines: audience
+          ? [
+              format(
                 fr
-                  ? 'Avec la page partent le site d’où vous venez, la langue, la taille de l’écran, le type de navigateur et, comme pour toute connexion, votre adresse IP. Ce que vous écrivez n’est jamais envoyé.'
-                  : 'With the page go the site you come from, the language, the size of the screen, the kind of browser and, as with any connection, your IP address. What you type is never sent.',
-                fr
-                  ? 'Si votre navigateur demande à ne pas être suivi, rien n’est envoyé.'
-                  : 'If your browser asks not to be tracked, nothing is sent.',
-              ],
-            },
-          ]
-        : []),
+                  ? 'Pour savoir quelles pages sont lues, ce site envoie chaque page vue à {name} ({host}), sans cookie et sans rien garder dans votre navigateur.'
+                  : 'To know which pages are read, this site tells each page seen to {name} ({host}), without a cookie and without keeping anything in your browser.',
+                { ...audience },
+              ),
+              fr
+                ? 'Avec la page partent le site d’où vous venez, la langue, la taille de l’écran, le type de navigateur et, comme pour toute connexion, votre adresse IP. Ce que vous écrivez n’est jamais envoyé.'
+                : 'With the page go the site you come from, the language, the size of the screen, the kind of browser and, as with any connection, your IP address. What you type is never sent.',
+              fr
+                ? 'Si votre navigateur demande à ne pas être suivi, rien n’est envoyé.'
+                : 'If your browser asks not to be tracked, nothing is sent.',
+            ]
+          : [
+              fr
+                ? 'Ce site ne mesure pas ses visites : aucune page vue n’est transmise à un outil de mesure d’audience.'
+                : 'This site does not measure its visits: no page seen is passed to an audience tool.',
+            ],
+      },
+      {
+        title: fr ? 'Avis' : 'Feedback',
+        lines: [
+          fr
+            ? 'Ce site n’a pas de formulaire d’avis : aucun avis n’est recueilli ni enregistré.'
+            : 'This site has no feedback form: no feedback is collected or recorded.',
+        ],
+      },
+      {
+        title: fr ? 'Erreurs techniques' : 'Technical errors',
+        lines: [
+          fr
+            ? 'Quand une page rencontre une erreur, le message technique de l’erreur et le chemin de la page, sans ses paramètres, sont transmis à Pono, l’outil qui sert à construire et réparer ce site. Ni ce que vous avez écrit, ni votre adresse e-mail, ni votre adresse IP ne partent avec.'
+            : 'When a page meets an error, the technical error message and the path of the page, without its parameters, are passed to Pono, the tool used to build and repair this site. Neither what you typed, nor your email address, nor your IP address goes with it.',
+        ],
+      },
       {
         title: fr ? 'Cookies' : 'Cookies',
         lines: site.cookies.length
@@ -116,16 +147,24 @@ export function legalSections(
           : [fr ? 'Ce site ne dépose aucun cookie.' : 'This site sets no cookie.'],
       },
       {
-        title: fr ? 'Sous-traitants' : 'Processors',
-        lines: site.processors.length
-          ? site.processors.map((s) => `${s.name} (${s.country}) : ${s.purpose[lang]}`)
-          : audience
-            ? [`${audience.name} (${audience.host})`]
+        title: fr ? 'Prestataires' : 'Processors',
+        lines: [
+          ...site.processors.map((s) =>
+            format(fr ? '{name}{where} : {purpose}.' : '{name}{where}: {purpose}.', {
+              name: s.name,
+              where: s.country ? ` (${s.country})` : '',
+              purpose: s.purpose[lang],
+            }),
+          ),
+          ...(audience ? [`${audience.name} (${audience.host})`] : []),
+          ...(site.processors.length || audience
+            ? []
             : [
                 fr
                   ? 'Aucun service tiers ne reçoit vos données.'
                   : 'No third-party service receives your data.',
-              ],
+              ]),
+        ],
       },
       {
         title: fr ? 'Vos droits' : 'Your rights',
@@ -136,6 +175,9 @@ export function legalSections(
               : 'You can ask to see, correct or delete your data by writing to {email}.',
             p,
           ),
+          fr
+            ? 'Vous pouvez aussi saisir l’autorité de protection des données de votre pays.'
+            : 'You can also contact the data protection authority of your country.',
         ],
       },
     ];
