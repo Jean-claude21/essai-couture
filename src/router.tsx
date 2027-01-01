@@ -2,6 +2,7 @@ import { createRouter } from '@tanstack/react-router';
 import { Broken } from '@/platform/Broken.tsx';
 import { tellFromBrowser, watchBrowser } from '@/platform/browser-errors.ts';
 import { countVisits } from '@/platform/visits.ts';
+import { countArrival } from '@/features/visits/browser.ts';
 import { routeTree } from './routeTree.gen';
 
 export function getRouter() {
@@ -14,5 +15,6 @@ export function getRouter() {
     defaultOnCatch: tellFromBrowser,
   });
   countVisits(router);
+  countArrival();
   return router;
 }

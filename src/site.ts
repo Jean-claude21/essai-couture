@@ -65,8 +65,8 @@ export const site: Site = {
       name: 'Neon, Inc.',
       country: { fr: 'Francfort, Allemagne', en: 'Frankfurt, Germany' },
       purpose: {
-        fr: 'héberge la base de données du projet, où sont enregistrées les réservations et les messages de contact',
-        en: 'hosts the project database, where reservations and contact messages are recorded',
+        fr: 'héberge la base de données du projet, où sont enregistrés les réservations, les messages de contact, les avis et les totaux de visites',
+        en: 'hosts the project database, where reservations, contact messages, feedback and visit totals are recorded',
       },
     },
   ],
@@ -108,6 +108,17 @@ export const site: Site = {
         fr: 'jusqu’à la fin de l’essai du site, ou plus tôt sur simple demande à contact@kete.digital',
         en: 'until the end of the site trial, or earlier on simple request to contact@kete.digital',
       },
+    },
+    {
+      what: {
+        fr: 'Avis laissés avec « Donner mon avis » et la page concernée',
+        en: 'Feedback left with “Give feedback” and the page it is about',
+      },
+      why: {
+        fr: 'ils sont enregistrés dans la base du projet, avec leur date, pour corriger et améliorer le site',
+        en: 'they are recorded in the project database, with their date, for repairing and improving the site',
+      },
+      kept: { fr: 'douze mois, puis ils sont effacés', en: 'twelve months, then they are deleted' },
     },
   ],
   cookies: [

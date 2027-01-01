@@ -185,3 +185,35 @@ Context: Le critère 4 parlait d’un plan du site et d’adresses complètes «
 Decision: Le critère devient : aucun plan du site n’est publié, `/sitemap.xml` donne la page introuvable, et le spec ne dit rien en attente de la personne. Le site n’est pas changé ; le spec reste `done`.
 
 Why: Un critère « en attente » ne pouvait jamais être vérifié ; la réponse de la personne le rend vérifiable à l’écran (parcours « Aucun plan du site publié »).
+
+## D-024 — Une réservation est l’inscription du but (2027-01-01, 010)
+
+Context: Le but suit « Inscriptions pour 100 visites » (`signup_rate`). Ce site n’a pas de comptes : ce que le brief appelle inscription est la réservation d’une place avec son e-mail (une par adresse, la table le refuse deux fois).
+
+Decision: `signup_rate` = réservations de la période ÷ visites de la même période (`perVisit` de « visits » : `null` sans visite, jamais zéro). Le chiffre `reservations` déjà déclaré reste tel quel ; le chiffre `signups` de la fiche d’objectif n’est pas ajouté, la demande ne le nommant pas.
+
+Why: Même fait, une seule requête (`countReservations`) pour les deux chiffres ; ne rien changer d’autre que ce qui est demandé.
+
+## D-025 — « Donner mon avis » parle comme le site (2027-01-01, 010)
+
+Context: La fonctionnalité prête « feedback » tutoie et laisse ses boutons sans style ; tout le site vouvoie et a ses boutons `.button`.
+
+Decision: Ses textes passent au vouvoiement (sens inchangé), « Envoyer » prend `button button-primary`, « Fermer » `button`. Le bouton d’ouverture reste celui de la fonctionnalité, dans le pied de page.
+
+Why: Une seule voix et un seul style de bouton sur tout le site.
+
+## D-026 — Migrations des visites et des avis à la manière du projet (2027-01-01, 010)
+
+Context: Les migrations prêtes créent leurs tables sans `if not exists` ni règle d’accès ; celles du projet ont les deux.
+
+Decision: `0003_visits.sql` et `0004_feedback.sql` gardent les colonnes des fonctionnalités prêtes, avec `if not exists`, la sécurité par ligne et une règle qui refuse tout accès public, comme `reservations` et `contact_messages`.
+
+Why: Une migration rejouée ne fait rien, et une table de mots laissés par des personnes porte sa règle d’accès dès sa création (skill safe-migrations).
+
+## D-027 — La confidentialité dit toujours le compte des visites (2027-01-01, 010)
+
+Context: La page disait « ne mesure pas ses visites » et « pas de formulaire d’avis » : faux depuis ce spec.
+
+Decision: « Mesure d’audience » dit toujours le compte interne (un total par heure, rien d’une personne, robots et « ne pas suivre » exclus), puis l’outil d’audience seulement s’il est donné, sinon qu’aucune page vue n’est transmise. « Avis » dit ce qui part et vers qui ; l’usage et la durée (douze mois) sont dans `dataUses`, comme le README de « feedback » le demande. Une section « Chiffres du site » dit que Pono ne lit que des totaux. Neon héberge aussi les avis et les totaux de visites.
+
+Why: La page dit ce que fait le code, et un test refuse les deux anciennes phrases.
