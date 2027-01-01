@@ -87,8 +87,8 @@ journeys:
         with: "Hello, is the course suitable for a first machine?"
       - click: "Save my message"
       - see: "Your message has been received."
-      - shot: "contact-received-en-phone"
-      - see: "Your email address is recorded with your message in the project database"
+      - see: "Your email address is recorded with your message in the project database, only to know who wrote, until the end of the site trial. No email will be sent."
+      - shot: "contact-received-and-email-notice-en-phone"
       - click: "See the privacy page"
       - see: "Who handles your data"
   - name: "Home and legal pages in English say only what the French says"
@@ -110,3 +110,36 @@ journeys:
       - see: "“lang”: keep the language chosen with the FR / EN buttons, set only if you use them, for one year (365 days)."
       - see: "You can also contact the data protection authority of your country."
       - shot: "privacy-en-phone"
+  - name: "French version for comparison, on a phone: reservation email sentence and confirmation"
+    criteria: [4]
+    device: phone
+    steps:
+      - goto: /
+      - click: "FR"
+      - click: "Commencer la réservation"
+      - see: "Votre adresse e-mail sert seulement à noter votre réservation dans la base du projet, jusqu’à la fin de l’essai du site. Aucun e-mail ne vous sera envoyé."
+      - shot: "reservation-email-notice-fr-phone"
+      - fill: "Votre e-mail"
+        with: "reservation-fr-20270101-c@example.test"
+      - click: "Vérifier mon e-mail"
+      - see: "Confirmez pour enregistrer votre place. Aucun e-mail ne sera envoyé."
+      - click: "Confirmer ma réservation"
+      - see: "Votre place est réservée"
+      - see: "Votre adresse est conservée dans la base de données du projet. Aucun e-mail ne vous sera envoyé."
+      - see: "Le cours est affiché à 49 €. Sur ce site d’essai, aucune somme ne sera demandée."
+      - shot: "reservation-confirmed-fr-phone"
+  - name: "French version for comparison, on a phone: contact email sentence and confirmation"
+    criteria: [4]
+    device: phone
+    steps:
+      - goto: /contact
+      - click: "FR"
+      - fill: "Votre adresse e-mail"
+        with: "contact-fr-20270101-c@example.test"
+      - fill: "Votre message"
+        with: "Bonjour, le cours convient-il à une première machine ?"
+      - click: "Enregistrer mon message"
+      - see: "Votre message a bien été reçu."
+      - see: "Votre adresse e-mail est enregistrée avec votre message dans la base du projet, seulement pour savoir qui a écrit, jusqu’à la fin de l’essai du site. Aucun e-mail ne sera envoyé."
+      - see: "Voir la confidentialité"
+      - shot: "contact-received-and-email-notice-fr-phone"

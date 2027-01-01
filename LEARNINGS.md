@@ -61,3 +61,7 @@ A language review must read the rendered pages, not only the `texts.ts` files: e
 ## 2027-01-01 · 007 journeys follow-up
 
 A journey over 15 steps is not played at all, so its criterion shows on no capture: count the steps (a fill with its `with` is one) before committing, and split a long form journey into errors and confirmation. A capture comes after a click or a `shot`, not after a `see`: put a `shot` right after each state the verifier must read (error, review, confirmation), and `see` the lower sections of a long page so its bottom is proven too.
+
+## 2027-01-01 · 007 verifier follow-up
+
+A phone capture shows the viewport, not the whole page: a message put at the bottom of a form (contact confirmation) stays below the fold and the verifier never sees it. Show a form's confirmation next to its button and scroll it into view, so the capture holds the confirmation, the e-mail sentence and its link together. When a criterion compares languages, a journey opened in English can click « FR » and capture the French states as well, so both versions sit on screen.
