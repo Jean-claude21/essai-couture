@@ -30,8 +30,8 @@ const TYPES = {
   '.xml': 'application/xml',
 };
 
-// The test release is open to whoever has its address, and stays out of the search engines.
-const STAGE = process.env.APP_STAGE === 'staging' ? { 'x-robots-tag': 'noindex' } : {};
+// A trial site: neither the test release nor the live one goes into the search engines (D-019).
+const STAGE = { 'x-robots-tag': 'noindex' };
 
 /** The built file at this path, or null: never one outside dist/client. */
 async function fileAt(pathname) {

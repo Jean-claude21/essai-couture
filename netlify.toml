@@ -5,3 +5,9 @@ publish = "dist/client"
 [functions]
 directory = "netlify/functions"
 node_bundler = "esbuild"
+
+# A trial site: no page, no file goes into the search engines (D-019).
+[[headers]]
+for = "/*"
+[headers.values]
+X-Robots-Tag = "noindex"

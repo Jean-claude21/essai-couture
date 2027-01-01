@@ -8,20 +8,35 @@ import '@fontsource/dm-serif-display/400.css';
 import css from '@/design/site.css?url';
 import { LegalLinks } from '@/features/legal/LegalLinks.tsx';
 import { chooseLang, LangContext, LANGS, useLang, useT, type Lang } from '@/platform/i18n.ts';
-import { getLang } from '@/platform/lang.ts';
+import { getLang, getOrigin } from '@/platform/lang.ts';
+import { languageLinks, ROBOTS } from '@/platform/seo.ts';
 import { shellTexts } from '@/platform/texts.ts';
 import { site } from '@/site.ts';
 
 export const Route = createRootRoute({
-  beforeLoad: async () => ({ lang: await getLang() }),
-  head: () => ({
-    meta: [
-      { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: site.name },
-    ],
-    links: [{ rel: 'stylesheet', href: css }],
+  beforeLoad: async ({ location }) => ({
+    lang: await getLang(),
+    origin: await getOrigin(),
+    path: location.pathname,
   }),
+  head: ({ match, matches }) => {
+    // A missing page (no route under the root, or one that refused its address) has no other version
+    // to point to; like every page, it is not indexed (D-019).
+    const missing =
+      matches.length < 2 || matches.some((m) => m.error || m.status === 'notFound' || m.status === 'error');
+    return {
+      meta: [
+        { charSet: 'utf-8' },
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        { title: site.name },
+        { name: 'robots', content: ROBOTS },
+      ],
+      links: [
+        { rel: 'stylesheet', href: css },
+        ...(missing ? [] : languageLinks(match.context.origin, match.context.path)),
+      ],
+    };
+  },
   component: () => (
     <Document>
       <Outlet />

@@ -145,3 +145,27 @@ Context: Le choix de langue doit garder la page en cours. Il pose le cookie « l
 Decision: Garder ce fonctionnement (même adresse, même page, y compris la 404 et l’ancre), sans créer d’adresses `/en/…`. Un test vérifie que le choix recharge la page au lieu de renvoyer à l’accueil.
 
 Why: Il remplit déjà le critère; des adresses par langue changeraient toutes les routes et le référencement, à décider avec la phase « En ligne » si la personne le veut.
+
+## D-019 — Site d’essai : aucune page indexée, pas de plan du site (2027-01-01, 008)
+
+Context: La personne n’achète pas de nom de domaine : le site garde l’adresse gratuite donnée par l’hébergeur. C’est un site d’essai et elle demande qu’aucune page ne soit indexée.
+
+Decision: Chaque page porte `<meta name="robots" content="noindex">` (posée dans la racine, donc aussi sur la 404), et chaque réponse l’en-tête `X-Robots-Tag: noindex` (`netlify.toml` pour Netlify, `server.mjs` pour tout hôte Node, plus seulement en test). Pas de `sitemap.xml`, pas de `robots.txt` qui bloquerait l’exploration : un moteur doit pouvoir lire la page pour voir le « noindex ». Rien n’attend le nom de domaine.
+
+Why: C’est la consigne de la personne ; un plan du site inviterait à indexer ce qu’on demande de ne pas indexer. Quand le site cessera d’être un essai, retirer `ROBOTS` (`src/platform/seo.ts`) et les deux en-têtes.
+
+## D-020 — Une adresse par langue pour les moteurs : `?lang=` (2027-01-01, 008)
+
+Context: Les liens `hreflang` demandent une adresse complète par langue ; la langue vient d’un cookie et la même adresse sert les deux (D-018). Aucun nom de domaine n’est donné.
+
+Decision: `?lang=fr` ou `?lang=en` ouvre la page dans cette langue, avant le cookie et le navigateur, sans poser de cookie. Chaque page existante donne `alternate` fr, en et `x-default` (l’adresse sans paramètre), construits avec l’adresse de la requête (`getRequestUrl`, `x-forwarded-host` compris) : en ligne, c’est l’adresse gratuite de l’hébergeur, sans rien écrire dans le code. La 404 n’en donne pas. Le bouton FR/EN retire `?lang=` de l’adresse pour que le choix s’applique. Les titres de contact deviennent « Écrivez-nous » / « Write to us » (le titre de la page), car « Contact » était identique dans les deux langues.
+
+Why: Garde les routes et le cookie de D-018, tout en donnant aux moteurs deux adresses distinctes. Limite acceptée : un lien interne suivi depuis `?lang=en` revient à la langue du cookie ou du navigateur.
+
+## D-021 — Pas de spec pour l’adresse postale de l’éditeur (2027-01-01, 008)
+
+Context: La demande proposait d’ajouter au plan « Adresse de l’éditeur dans les mentions légales — en attente de l’adresse de la personne » (suite de D-015).
+
+Decision: La personne précise que Kete n’a pas d’adresse postale à publier : le spec n’est pas ajouté. L’entrée p4.1 devient la seule mise en ligne, à l’adresse gratuite de l’hébergeur.
+
+Why: Consigne de la personne ; un spec qui attend un fait qui ne viendra pas resterait ouvert pour rien.

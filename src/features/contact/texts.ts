@@ -2,7 +2,7 @@ import { defineTexts } from '@/platform/i18n.ts';
 
 export const contactTexts = defineTexts({
   fr: {
-    pageTitle: 'Contact — Essai couture',
+    pageTitle: 'Écrivez-nous — Essai couture',
     pageDescription: 'Écrivez à propos du cours de couture en ligne pour débutants.',
     title: 'Écrivez-nous',
     websiteTrap: 'Site web',
@@ -21,7 +21,7 @@ export const contactTexts = defineTexts({
     privacyLink: 'Voir la confidentialité',
   },
   en: {
-    pageTitle: 'Contact — Essai couture',
+    pageTitle: 'Write to us — Essai couture',
     pageDescription: 'Write about the online sewing course for beginners.',
     title: 'Write to us',
     websiteTrap: 'Website',

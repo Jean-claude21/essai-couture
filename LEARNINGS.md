@@ -65,3 +65,7 @@ A journey over 15 steps is not played at all, so its criterion shows on no captu
 ## 2027-01-01 · 007 verifier follow-up
 
 A phone capture shows the viewport, not the whole page: a message put at the bottom of a form (contact confirmation) stays below the fold and the verifier never sees it. Show a form's confirmation next to its button and scroll it into view, so the capture holds the confirmation, the e-mail sentence and its link together. When a criterion compares languages, a journey opened in English can click « FR » and capture the French states as well, so both versions sit on screen.
+
+## 2027-01-01 · 008
+
+A root `head()` in TanStack Start runs before child matches settle: on a 404 the root is the only match, and on a child that throws `notFound()` in `beforeLoad` the root carries the error and the child is still `pending`; `status === 'notFound'` is never seen. Detect a missing page with `matches.length < 2 || matches.some(m => m.error …)`, then read the served HTML with curl on a built server (spare port) for each page, the 404 and a refused child route. `hreflang` needs one address per language: with a cookie-based language, a query parameter read before the cookie gives it without changing routes, and the request's own origin gives the absolute address without a domain name in the code.

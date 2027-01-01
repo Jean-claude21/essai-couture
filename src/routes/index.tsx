@@ -1,16 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router';
+import { pageHead } from '@/platform/seo.ts';
 import { Home } from '@/features/home/Home.tsx';
 import { homeTexts } from '@/features/home/texts.ts';
 
 export const Route = createFileRoute('/')({
   head: ({ match }) => {
-    const lang = match.context.lang;
-    return {
-      meta: [
-        { title: homeTexts[lang].pageTitle },
-        { name: 'description', content: homeTexts[lang].pageDescription },
-      ],
-    };
+    const texts = homeTexts[match.context.lang];
+    return pageHead({ title: texts.pageTitle, description: texts.pageDescription });
   },
   component: Home,
 });
