@@ -93,3 +93,7 @@ For a conversion goal, first count the gestures between the main button and a sa
 ## 2027-01-01 · 014
 
 For a second conversion trial, keep counting gestures from where the first one stopped: a review screen that only repeats what was typed is a drop-off point (visitors think they are done). Reuse an existing button label for the merged step, so no new wording and no new promise enter the page, and list the counting files in the spec to prove with `git diff --stat` that none was touched.
+
+## 2027-01-01 · 016
+
+To withdraw a spec, find its commits with `git log`, then restore only its code files with `git checkout <commit>~1 -- <files>` (not `git revert`, which would also remove its spec, decision and lesson). Prove the result with `git diff <commit before> -- src tests`: only the new test should differ. Check `--stat` for migrations first: none means the database stays as it is.

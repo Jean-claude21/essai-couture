@@ -56,6 +56,10 @@ phases:
         state: done
         after: ["010"]
       - id: "014"
-        name: "Inscriptions pour 100 visites : vers 3 % (essai 2/6) — un seul bouton enregistre la réservation"
-        state: done
+        name: "Inscriptions pour 100 visites : vers 3 % (essai 2/6) — un seul bouton enregistre la réservation (retiré par 016)"
+        state: abandoned
         after: ["012"]
+      - id: "016"
+        name: "Retirer : Inscriptions pour 100 visites : vers 3 % (essai 2/6)"
+        state: done
+        after: ["014"]

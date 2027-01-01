@@ -247,8 +247,10 @@ a { color: var(--accent); text-underline-offset: 4px; }
 .confirmation > p + p { margin-top: var(--space-2); }
 .confirmation .confirmation-price { color: var(--text); font-weight: 700; }
 .confirmation .button { margin-top: var(--space-6); }
+.review-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+.review-actions .button { flex: 1 1 200px; margin-top: 0; }
 .confirmation-price { overflow-wrap: anywhere; }
-.reservation-form .button:disabled { opacity: .65; cursor: wait; }
+.reservation-form .button:disabled, .review-actions .button:disabled { opacity: .65; cursor: wait; }
 .contact-trap-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .contact-trap { width: 1px; height: 1px; }
 .contact-page {
@@ -366,6 +368,8 @@ a { color: var(--accent); text-underline-offset: 4px; }
   .reservation-section { grid-template-columns: 1fr; gap: 24px; margin-top: 56px; padding: 28px 20px; }
   .reservation-form { width: 100%; }
   .reservation-form .button { justify-self: stretch; }
+  .review-actions { flex-direction: column; }
+  .review-actions .button { width: 100%; }
   .foot { padding: 16px 20px; }
   .contact-page { grid-template-columns: 1fr; gap: 28px; margin: 0 auto; padding: 28px 20px; }
   .contact-form { gap: 20px; }

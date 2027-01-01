@@ -233,3 +233,11 @@ Context: Le but est « Inscriptions pour 100 visites » à 3 % sur 7 jours (lu :
 Decision: Une seule amélioration : le bouton sous le champ, « Confirmer ma réservation » (texte déjà existant), enregistre directement ; l’écran de vérification et son bouton « Modifier l’adresse » disparaissent. L’adresse reste vérifiée dans le navigateur et sur le serveur, et l’écran « Votre place est réservée » montre l’adresse notée. Aucun texte nouveau ; aucun fichier de comptage touché (`src/figures.ts`, `src/features/reservation/`, `src/features/visits/`).
 
 Why: C’est le dernier geste qui ne demande rien de nouveau au visiteur entre son e-mail et l’enregistrement, et l’écart le plus probable entre « a saisi son e-mail » et « est inscrit ». Il prolonge la piste de l’essai 1 (moins de gestes) sans le répéter, reste dans « Ce que le formulaire demande », n’ajoute aucune promesse. Limite acceptée : une faute de frappe n’est plus relue avant l’enregistrement ; elle se voit sur l’écran de confirmation.
+
+## D-030 — Retrait de l’essai 2/6 : retour à l’étape « Vérifiez votre adresse » (2027-01-01, 016)
+
+Context: La personne revient sur la spec 014 (D-029). Elle tient en un seul commit (701ddb9), sans migration ni fichier de comptage ; aucune spec n’a touché ces fichiers depuis.
+
+Decision: Les fichiers de code de 014 (`Home.tsx`, `texts.ts` et `README.md` de home, `site.css`, son test) reprennent leur état d’avant 701ddb9 ; le test de 014 est remplacé par un test du retour de « Vérifier mon e-mail ». Ses documents (spec, D-029, leçon) restent comme histoire ; dans le plan, 014 passe à `abandoned`. La base n’est pas touchée : les réservations notées pendant l’essai restent.
+
+Why: Retirer seulement ce que 014 a fait, sans perdre de donnée, et garder la trace de l’essai pour les suivants (l’essai 1/6 reste en place).

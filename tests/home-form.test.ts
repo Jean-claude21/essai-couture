@@ -11,10 +11,10 @@ describe('reservation form open at once (spec 012)', () => {
   });
 });
 
-describe('one button saves the reservation (spec 014)', () => {
-  it('has no separate review step before saving', () => {
+describe('spec 014 withdrawn (spec 016)', () => {
+  it('asks to check the address before saving, as before spec 014', () => {
     const html = renderToString(createElement(Home));
-    expect(html).toContain('Confirmer ma réservation');
-    expect(html).not.toMatch(/Vérifier mon e-mail|Vérifiez votre adresse|Modifier l’adresse/);
+    expect(html).toContain('Vérifier mon e-mail');
+    expect(html).not.toContain('Confirmer ma réservation');
   });
 });

@@ -6,7 +6,7 @@ import { homeTexts } from './texts.ts';
 
 const LESSONS = ['lesson1', 'lesson2', 'lesson3', 'lesson4', 'lesson5', 'lesson6'] as const;
 
-type Step = 'reservation' | 'confirmation';
+type Step = 'reservation' | 'review' | 'confirmation';
 type FormError = 'required' | 'invalid' | 'unavailable' | null;
 
 export function Home() {
@@ -18,28 +18,34 @@ export function Home() {
   const [savedEmail, setSavedEmail] = useState('');
   const [saved, setSaved] = useState(false);
 
-  async function saveReservation(event: FormEvent<HTMLFormElement>) {
+  function continueReservation(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (saving) return;
     const validation = validateReservationEmail(email);
     if (!validation.valid) {
       setError(validation.reason);
       return;
     }
     setEmail(validation.email);
+    setError(null);
+    setStep('review');
+  }
+
+  async function saveReservation() {
     setSaving(true);
     setError(null);
     try {
-      const result = await reservePlace({ data: { email: validation.email } });
+      const result = await reservePlace({ data: { email } });
       if (!result.ok) {
         setError(result.reason);
+        setStep('reservation');
         return;
       }
-      setSavedEmail(validation.email);
+      setSavedEmail(email);
       setSaved(true);
       setStep('confirmation');
     } catch {
       setError('unavailable');
+      setStep('reservation');
     } finally {
       setSaving(false);
     }
@@ -127,7 +133,7 @@ export function Home() {
         {step === 'reservation' ? (
           <form
             className="reservation-form"
-            onSubmit={saveReservation}
+            onSubmit={continueReservation}
             aria-labelledby="reservation-title"
             noValidate
           >
@@ -161,12 +167,43 @@ export function Home() {
               </p>
             ) : null}
             <button className="button button-primary" type="submit" disabled={saving}>
-              {saving ? t('savingButton') : t('confirmReservationButton')}
+              {saving ? t('savingButton') : t('signupButton')}
             </button>
             <p className="data-notice" id="data-notice">
               {t('dataNotice')} <a href="/legal/privacy">{t('privacyLink')}</a>
             </p>
           </form>
+        ) : null}
+        {step === 'review' ? (
+          <div className="confirmation" role="group" aria-label={t('reviewTitle')}>
+            <p className="section-marker">{t('sampleLabel')}</p>
+            <h2>{t('reviewTitle')}</h2>
+            <p>{t('reviewEmailLabel')}</p>
+            <p className="confirmation-price" dir="ltr">{email}</p>
+            <p>{t('reviewCopy')}</p>
+            {error ? (
+              <p className="form-error" role="alert">
+                {t('reservationError')}
+              </p>
+            ) : null}
+            <div className="review-actions">
+              <button
+                className="button button-secondary"
+                type="button"
+                onClick={() => setStep('reservation')}
+              >
+                {t('editEmailButton')}
+              </button>
+              <button
+                className="button button-primary"
+                type="button"
+                onClick={saveReservation}
+                disabled={saving}
+              >
+                {saving ? t('savingButton') : t('confirmReservationButton')}
+              </button>
+            </div>
+          </div>
         ) : null}
         {step === 'confirmation' ? (
           <div className="confirmation" role="status" aria-live="polite">
