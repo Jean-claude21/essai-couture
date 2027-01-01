@@ -1,0 +1,32 @@
+lang: fr
+journeys:
+  - name: "L’étape de vérification de l’adresse est revenue"
+    criteria: [1]
+    device: phone
+    steps:
+      - goto: /
+      - fill: "Votre e-mail"
+        with: "essai-016-20270101@example.test"
+      - click: "Vérifier mon e-mail"
+      - see: "Vérifiez votre adresse"
+      - see: "Modifier l’adresse"
+      - shot: "écran de vérification"
+      - click: "Confirmer ma réservation"
+      - see: "Votre place est réservée"
+      - shot: "réservation notée"
+  - name: "Le reste est comme avant, en français et en anglais"
+    criteria: [2]
+    steps:
+      - goto: /
+      - see: "Votre e-mail"
+      - click: "Vérifier mon e-mail"
+      - see: "Saisissez votre adresse e-mail."
+      - shot: "erreur champ vide"
+      - fill: "Votre e-mail"
+        with: "essai-016-bis-20270101@example.test"
+      - click: "Vérifier mon e-mail"
+      - click: "Modifier l’adresse"
+      - see: "Votre e-mail"
+      - click: "EN"
+      - see: "Check my email"
+      - shot: "formulaire en anglais"
