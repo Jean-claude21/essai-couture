@@ -1,0 +1,57 @@
+lang: fr
+journeys:
+  - name: "Liens légaux en pied de page sur téléphone, en français"
+    criteria: [1]
+    device: phone
+    steps:
+      - goto: /contact
+      - see: "Mentions légales"
+      - click: "Mentions légales"
+      - see: "Kete (kete.digital)"
+      - shot: "mentions-legales-fr-telephone"
+      - click: "Confidentialité"
+      - see: "Durée de conservation"
+      - shot: "confidentialite-fr-telephone"
+  - name: "Liens légaux en pied de page sur téléphone, en anglais"
+    criteria: [1]
+    device: phone
+    steps:
+      - goto: /
+      - click: "EN"
+      - see: "Legal notice"
+      - click: "Legal notice"
+      - see: "Self-employed activity."
+      - shot: "legal-notice-en-phone"
+      - click: "Privacy"
+      - see: "no email is sent"
+      - shot: "privacy-en-phone"
+  - name: "Données enregistrées et aucun e-mail envoyé"
+    criteria: [2, 3]
+    device: phone
+    steps:
+      - goto: /legal/privacy
+      - see: "L’adresse e-mail donnée pour réserver une place : elle est enregistrée dans la base du projet"
+      - see: "L’adresse e-mail et le message du formulaire de contact : ils sont enregistrés dans la base du projet"
+      - see: "aucun e-mail n’est envoyé"
+      - see: "Neon, Inc. (Francfort, Allemagne)"
+      - shot: "confidentialite-donnees"
+  - name: "Phrase et lien sous le formulaire de réservation"
+    criteria: [5]
+    device: phone
+    steps:
+      - goto: /
+      - click: "Commencer la réservation"
+      - see: "Votre adresse e-mail sert seulement à noter votre réservation"
+      - shot: "reservation-phrase-donnees"
+      - click: "Voir la confidentialité"
+      - see: "Confidentialité"
+      - shot: "reservation-vers-confidentialite"
+  - name: "Phrase et lien sous le formulaire de contact"
+    criteria: [5]
+    device: phone
+    steps:
+      - goto: /contact
+      - see: "Votre adresse e-mail est enregistrée avec votre message dans la base du projet"
+      - click: "Voir la confidentialité"
+      - see: "Données collectées"
+      - shot: "contact-vers-confidentialite"

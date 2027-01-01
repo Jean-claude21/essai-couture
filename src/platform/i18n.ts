@@ -25,16 +25,27 @@ export function useT<K extends string>(texts: Texts<K>) {
   return (key: K, values?: Record<string, string | number>) => format(texts[lang][key], values);
 }
 
-/** The visitor's language: their choice (cookie), then their browser, then French. */
-export function pickLang(cookie: string | undefined, accept: string | undefined): Lang {
+/**
+ * The visitor's language: the address (`?lang=en`, the version search engines are told about), then
+ * their choice (cookie), then their browser, then French.
+ */
+export function pickLang(
+  cookie: string | undefined,
+  accept: string | undefined,
+  asked?: string | null,
+): Lang {
+  if (asked === 'fr' || asked === 'en') return asked;
   const chosen = /(?:^|;\s*)lang=(fr|en)\b/.exec(cookie ?? '')?.[1];
   if (chosen) return chosen as Lang;
   const first = (accept ?? '').split(',')[0]?.trim().slice(0, 2).toLowerCase();
   return first === 'en' ? 'en' : 'fr';
 }
 
-/** Keeps the choice a year, then shows the page again in that language. */
+/** Keeps the choice a year, then shows the page again in that language (without `?lang=`). */
 export function chooseLang(lang: Lang) {
   document.cookie = `${LANG_COOKIE}=${lang}; path=/; max-age=31536000; samesite=lax`;
-  window.location.reload();
+  const url = new URL(window.location.href);
+  if (!url.searchParams.has('lang')) return window.location.reload();
+  url.searchParams.delete('lang');
+  window.location.assign(url.toString());
 }

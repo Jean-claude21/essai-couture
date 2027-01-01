@@ -1,4 +1,4 @@
 # home
 
-The home page: the site's name and what it is for, from `src/site.ts`. The first specs replace it
-with the real home page.
+The landing page and reservation flow. Visible copy is in `texts.ts`; addresses are reviewed first,
+validated on the server and stored through the reservation feature. Email sending is not connected.

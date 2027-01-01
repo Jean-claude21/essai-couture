@@ -1,0 +1,4 @@
+- [x] Créer le formulaire de réservation sur l’accueil.
+- [x] Valider l’adresse saisie et afficher les erreurs dans le formulaire.
+- [x] Arrêter l’intégration de l’envoi réel jusqu’à réception de l’adresse destinataire.
+- [x] Ajouter la leçon de cette revue à LEARNINGS.md.

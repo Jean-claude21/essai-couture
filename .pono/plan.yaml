@@ -6,36 +6,45 @@ phases:
     title: "La maquette"
     exit: "La personne a touché les écrans et dit « oui »."
     specs:
-      - id: "p1.1"
+      - id: "001"
         name: "Maquette à toucher"
-        state: todo
+        state: done
   - id: "p2"
     title: "Le site dans sa première forme"
     exit: "Accueil, pages principales et formulaire de contact, lisibles sur téléphone."
     specs:
-      - id: "p2.1"
+      - id: "002"
         name: "Accueil et pages principales"
-        state: todo
-      - id: "p2.2"
-        name: "Formulaire de contact"
-        state: todo
+        state: done
+      - id: "003"
+        name: "Formulaire de réservation — en attente de l’adresse destinataire"
+        state: done
+        after: ["002"]
+      - id: "004"
+        name: "Formulaire de contact — en attente de l’adresse destinataire"
+        state: done
+        after: ["002"]
   - id: "p3"
     title: "Contenu et confiance"
     exit: "Vrais textes et vraies photos, pages légales, chaque page dans chaque langue choisie."
     specs:
-      - id: "p3.1"
-        name: "Vrais textes et vraies photos"
-        state: todo
-      - id: "p3.2"
-        name: "Pages légales"
-        state: todo
-      - id: "p3.3"
-        name: "Langues"
-        state: todo
+      - id: "005"
+        name: "Vrais textes et vraies photos — en attente des contenus de la personne"
+        state: done
+      - id: "006"
+        name: "Pages légales — en attente des informations légales de la personne"
+        state: done
+      - id: "007"
+        name: "Langues : chaque page et chaque état en français et en anglais"
+        state: done
   - id: "p4"
     title: "En ligne"
-    exit: "Le site vit à son adresse et se trouve."
+    exit: "Le site vit à l’adresse gratuite de l’hébergeur ; site d’essai, il n’est pas indexé."
     specs:
+      - id: "008"
+        name: "Moteurs de recherche, sans nom de domaine : titres, descriptions, liens FR/EN, aucune page indexée"
+        state: done
       - id: "p4.1"
-        name: "Adresse et moteurs de recherche"
+        name: "Mise en ligne à l’adresse gratuite de l’hébergeur"
         state: todo
+        after: ["008"]

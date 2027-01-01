@@ -1,0 +1,47 @@
+lang: fr
+journeys:
+  - name: "Réservation — vérifier puis confirmer sur téléphone"
+    criteria: [1, 3, 4]
+    device: phone
+    steps:
+      - goto: "/"
+      - click: "Commencer la réservation"
+      - fill: "Votre e-mail"
+        with: "couture-20261231@example.test"
+      - click: "Vérifier mon e-mail"
+      - see: "couture-20261231@example.test"
+      - see: "Vérifiez votre adresse"
+      - shot: "telephone-verification-adresse"
+      - click: "Modifier l’adresse"
+      - fill: "Votre e-mail"
+        with: "couture-verifiee-20261231@example.test"
+      - click: "Vérifier mon e-mail"
+      - click: "Confirmer ma réservation"
+      - see: "Votre place est réservée"
+      - see: "Aucun e-mail ne vous sera envoyé."
+      - shot: "telephone-place-reservee-sans-email"
+  - name: "Réservation — vérifier puis confirmer sur ordinateur"
+    criteria: [1, 3]
+    steps:
+      - goto: "/"
+      - click: "Commencer la réservation"
+      - fill: "Votre e-mail"
+        with: "ordinateur-20261231@example.test"
+      - click: "Vérifier mon e-mail"
+      - see: "ordinateur-20261231@example.test"
+      - click: "Confirmer ma réservation"
+      - wait: 500
+      - see: "Votre place est réservée"
+      - see: "Aucun e-mail ne vous sera envoyé."
+      - shot: "ordinateur-confirmation-reservation"
+  - name: "Réservation — refuser une adresse mal formée"
+    criteria: [2, 4]
+    device: phone
+    steps:
+      - goto: "/"
+      - click: "Commencer la réservation"
+      - fill: "Votre e-mail"
+        with: "adresse-invalide"
+      - click: "Vérifier mon e-mail"
+      - see: "Vérifiez le format de votre adresse e-mail."
+      - shot: "telephone-erreur-adresse"

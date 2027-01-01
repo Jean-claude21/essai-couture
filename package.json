@@ -11,6 +11,8 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@fontsource/dm-sans": "^6.0.2",
+    "@fontsource/dm-serif-display": "^6.0.1",
     "@neondatabase/serverless": "1.2.2",
     "@tanstack/react-router": "1.171.0",
     "@tanstack/react-start": "1.170.1",

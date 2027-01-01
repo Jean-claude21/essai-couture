@@ -18,6 +18,7 @@ const facts: Site = {
       duration: { fr: 'un an', en: 'one year' },
     },
   ],
+  terms: true,
   legalUpdated: '2026-12-20',
 };
 

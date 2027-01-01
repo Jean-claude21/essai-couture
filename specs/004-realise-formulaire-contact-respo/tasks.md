@@ -1,0 +1,7 @@
+- [x] Créer le formulaire et vérifier les champs et erreurs par test.
+- [x] Enregistrer les messages valides sans e-mail et confirmer seulement après écriture réussie.
+- [x] Adapter les champs et l’action à la largeur d’un téléphone dans la feuille de style responsive.
+- [x] Ajouter à LEARNINGS.md la leçon de la revue sur le faux refus des soumissions rapides.
+- [x] Comparer la route de l’aperçu existant à une instance neuve : l’ancienne renvoie « Cette page n’existe pas », la neuve affiche les champs et l’action.
+- [ ] Vérifier visuellement les erreurs, le parcours et l’action sur téléphone et ordinateur (aucun navigateur ni outil Pono `look` n’est disponible dans cet environnement).
+- [x] Vérifier après correction le rendu HTTP 200 des deux champs et de l’action sur un serveur frais, l’absence de `pg` et `Buffer` dans son chunk navigateur, et l’écriture idempotente en base.
