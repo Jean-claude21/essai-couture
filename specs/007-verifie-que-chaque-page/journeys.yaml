@@ -36,24 +36,37 @@ journeys:
       - click: "EN"
       - see: "This page does not exist."
       - shot: "404-en-phone"
-  - name: "Reservation in English on a phone: errors, review, confirmation"
+  - name: "Reservation in English on a phone: errors and email notice"
     criteria: [2, 3]
     device: phone
     steps:
       - goto: /
       - see: "Trial site: this course is not for sale and no payment will be requested."
       - click: "Start reservation"
+      - see: "Your email address is only used to note your reservation in the project database, until the end of the site trial. No email will be sent to you."
       - click: "Check my email"
       - see: "Enter your email address."
-      - see: "See the privacy page"
+      - shot: "reservation-empty-error-en-phone"
       - fill: "Your email"
         with: "adresse-invalide"
       - click: "Check my email"
       - see: "Check the format of your email address."
+      - shot: "reservation-format-error-en-phone"
+      - click: "See the privacy page"
+      - see: "Who handles your data"
+      - shot: "reservation-privacy-link-en-phone"
+  - name: "Reservation in English on a phone: review and confirmation"
+    criteria: [2]
+    device: phone
+    steps:
+      - goto: /
+      - click: "Start reservation"
       - fill: "Your email"
-        with: "reservation-en-20270101@example.test"
+        with: "reservation-en-20270101-b@example.test"
       - click: "Check my email"
       - see: "Check your address"
+      - see: "Confirm to save your place. No email will be sent."
+      - shot: "reservation-review-en-phone"
       - click: "Confirm my reservation"
       - see: "Your place is reserved"
       - see: "On this trial site, no payment will be requested."
@@ -63,30 +76,37 @@ journeys:
     device: phone
     steps:
       - goto: /contact
-      - see: "Trial site: this course is not for sale and no payment will be requested."
       - click: "Save my message"
       - see: "Enter a valid email address."
       - fill: "Your email address"
-        with: "contact-en-20270101@example.test"
+        with: "contact-en-20270101-b@example.test"
       - click: "Save my message"
       - see: "Write your message before continuing."
+      - shot: "contact-message-error-en-phone"
       - fill: "Your message"
         with: "Hello, is the course suitable for a first machine?"
       - click: "Save my message"
       - see: "Your message has been received."
+      - shot: "contact-received-en-phone"
       - see: "Your email address is recorded with your message in the project database"
       - click: "See the privacy page"
       - see: "Who handles your data"
-      - shot: "contact-privacy-en-phone"
-  - name: "Legal pages in English say only what the French says"
+  - name: "Home and legal pages in English say only what the French says"
     criteria: [4]
     device: phone
     steps:
+      - goto: /
+      - see: "An online course for people who have never sewn: six video lessons, at your own pace."
+      - see: "A simple sewing machine"
+      - see: "Your first cushion cover"
+      - see: "Enter your email to reserve a place. No confirmation email will be sent."
+      - shot: "home-en-phone"
       - goto: /legal/notice
       - see: "Self-employed activity."
-      - see: "Contact: contact@kete.digital"
       - shot: "notice-en-phone"
       - goto: /legal/privacy
       - see: "Neon, Inc. (Frankfurt, Germany)"
-      - see: "Kept until the end of the site trial, or earlier on simple request to contact@kete.digital."
+      - see: "This site does not measure its visits: no page seen is passed to an audience tool."
+      - see: "“lang”: keep the language chosen with the FR / EN buttons, set only if you use them, for one year (365 days)."
+      - see: "You can also contact the data protection authority of your country."
       - shot: "privacy-en-phone"

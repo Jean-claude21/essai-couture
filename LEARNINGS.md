@@ -57,3 +57,7 @@ Legal facts come in two layers: what the person gives (publisher, host, retentio
 ## 2027-01-01 · 007
 
 A language review must read the rendered pages, not only the `texts.ts` files: every key had both languages, yet a single-language fact in `site.ts` (a city name) showed in French on the English privacy page. Render each page with `Cookie: lang=en` from a built server on a spare port (the preview's Vite lock forbids a second dev server) and search for French letters and words. Guard it with a content test that compares keys, refuses empty values, checks that figures and addresses in English exist in French, and asks every shown fact of `site.ts` in both languages. Sample addresses in placeholders are translated, not facts: exclude them. Never `pkill -f` a pattern that your own shell command contains.
+
+## 2027-01-01 · 007 journeys follow-up
+
+A journey over 15 steps is not played at all, so its criterion shows on no capture: count the steps (a fill with its `with` is one) before committing, and split a long form journey into errors and confirmation. A capture comes after a click or a `shot`, not after a `see`: put a `shot` right after each state the verifier must read (error, review, confirmation), and `see` the lower sections of a long page so its bottom is proven too.
