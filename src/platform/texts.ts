@@ -4,6 +4,7 @@ import { defineTexts } from './i18n.ts';
 export const shellTexts = defineTexts({
   fr: {
     home: 'Accueil',
+    trialNotice: 'Site d’essai : ce cours n’est pas en vente et aucune somme ne sera demandée.',
     course: 'Le cours',
     signup: 'Inscription',
     contact: 'Contact',
@@ -15,6 +16,7 @@ export const shellTexts = defineTexts({
   },
   en: {
     home: 'Home',
+    trialNotice: 'Trial site: this course is not for sale and no payment will be requested.',
     course: 'The course',
     signup: 'Sign up',
     contact: 'Contact',

@@ -97,3 +97,19 @@ Context: Les journeys échouaient à attendre l’erreur d’adresse car `adress
 Decision: Garder la validation, remplacer cette donnée par `adresse-invalide` et couvrir cette valeur par un test serveur; ajouter sur téléphone une journey distincte qui montre l’erreur de message vide.
 
 Why: La preuve doit exercer le cas annoncé sans transformer un champ valide en refus, et montrer les erreurs lisiblement sur chaque taille d’écran concernée.
+
+## D-013 — Programme approuvé, dessin conservé, sans photo (2027-01-01, 005)
+
+Context: La personne a fourni et approuvé le programme (six leçons en vidéo, à suivre à son rythme), le public (personnes qui n’ont jamais cousu) et le matériel (une machine à coudre simple). Elle ne fournit pas de photo et veut garder le dessin de patron cousu.
+
+Decision: Remplacer « Le contenu détaillé et les dates restent à préciser » et la liste « Ce qui est défini » par une fiche Format / Pour qui / Matériel / Prix et la liste numérotée des six leçons, avec les mots de la personne (« Ta première housse de coussin » garde son tutoiement). Aucune photo ajoutée, aucune date ni durée.
+
+Why: Chaque texte affiché vient des contenus approuvés; les leçons forment une vraie suite, d’où la numérotation.
+
+## D-014 — Bandeau « Site d’essai » et retrait du « paiement plus tard » (2027-01-01, 005)
+
+Context: La personne demande en haut de chaque page « Site d’essai : ce cours n’est pas en vente et aucune somme ne sera demandée. » Les textes disaient « Paiement plus tard » et « Le paiement viendra plus tard », ce qui contredit cette phrase.
+
+Decision: Afficher la phrase dans une bande pleine largeur au-dessus de l’en-tête commun (donc sur toutes les pages, y compris contact et 404), en français et en anglais. Garder le prix de 49 € donné dans le brief, mais retirer toute mention de paiement futur; la confirmation de réservation rappelle qu’aucune somme ne sera demandée.
+
+Why: Deux phrases contradictoires sur l’argent tromperaient le visiteur; la consigne la plus récente de la personne l’emporte.

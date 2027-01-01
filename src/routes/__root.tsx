@@ -39,6 +39,7 @@ function Document({ children }: Readonly<{ children: ReactNode }>) {
           <HeadContent />
         </head>
         <body>
+          <TrialNotice />
           <Header />
           <main className="page">{children}</main>
           <Footer />
@@ -46,6 +47,15 @@ function Document({ children }: Readonly<{ children: ReactNode }>) {
         </body>
       </html>
     </LangContext.Provider>
+  );
+}
+
+function TrialNotice() {
+  const t = useT(shellTexts);
+  return (
+    <p className="trial-notice" role="note">
+      {t('trialNotice')}
+    </p>
   );
 }
 

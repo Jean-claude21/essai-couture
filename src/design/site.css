@@ -35,6 +35,15 @@ body {
 a { color: var(--accent); text-underline-offset: 4px; }
 ::selection { color: var(--text); background: var(--accent-soft); }
 :focus-visible { outline: 3px solid var(--thread); outline-offset: 3px; }
+.trial-notice {
+  margin: 0;
+  padding: 8px max(20px, calc((100vw - var(--content-width)) / 2));
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
 .top, .foot {
   display: flex;
   flex-wrap: wrap;
@@ -123,7 +132,6 @@ a { color: var(--accent); text-underline-offset: 4px; }
 .price-line > div { display: grid; grid-template-columns: auto auto; align-items: baseline; column-gap: var(--space-2); }
 .price-caption { grid-column: 1 / -1; color: var(--muted); font-size: 14px; }
 .price { color: var(--accent); font-family: var(--display-face); font-size: 42px; font-weight: 400; line-height: 1.15; }
-.payment-note { color: var(--muted); font-size: 14px; }
 .button {
   display: inline-flex;
   min-height: 52px;
@@ -166,7 +174,7 @@ a { color: var(--accent); text-underline-offset: 4px; }
 }
 .offer-section {
   display: grid;
-  grid-template-columns: 1fr .7fr;
+  grid-template-columns: 1fr 1fr;
   gap: clamp(32px, 8vw, 120px);
   margin-top: clamp(56px, 8vw, 104px);
   padding: clamp(32px, 5vw, 64px) 0;
@@ -175,11 +183,34 @@ a { color: var(--accent); text-underline-offset: 4px; }
 }
 .offer-heading h2, .reservation-section h2 { margin: 0 0 var(--space-3); font-size: clamp(30px, 3.4vw, 42px); line-height: 1.14; }
 .offer-heading p, .reservation-intro > p:last-child, .confirmation > p { max-width: 42ch; margin: 0; color: var(--muted); }
-.offer-details h3 { margin: 0 0 var(--space-3); font-size: 16px; }
-.offer-details ul { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
-.offer-details li { padding-left: 18px; position: relative; }
-.offer-details li::before { position: absolute; left: 0; color: var(--accent); content: '·'; font-size: 24px; line-height: 1.1; }
-.pending-note { margin: var(--space-4) 0 0; color: var(--muted); font-size: 14px; }
+.course-facts { display: grid; gap: 0; margin: var(--space-8) 0 0; max-width: 460px; }
+.course-facts div {
+  display: grid;
+  grid-template-columns: 8.5em 1fr;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-top: 1px dashed var(--line);
+}
+.course-facts div:last-child { border-bottom: 1px dashed var(--line); }
+.course-facts dt { color: var(--muted); font-size: 14px; font-weight: 600; }
+.course-facts dd { margin: 0; font-weight: 500; }
+.lessons h3 { margin: 0 0 var(--space-4); font-size: 16px; }
+.lessons ol { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; counter-reset: lesson; }
+.lessons li {
+  display: grid;
+  grid-template-columns: 2.4em 1fr;
+  align-items: baseline;
+  padding: var(--space-3) 0;
+  border-bottom: 1px dashed var(--line);
+  counter-increment: lesson;
+  font-size: 17px;
+}
+.lessons li::before {
+  color: var(--accent);
+  content: counter(lesson, decimal-leading-zero);
+  font-family: 'DM Serif Display', 'DejaVu Serif', Georgia, serif;
+  font-size: 20px;
+}
 .reservation-section {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(250px, .72fr);
@@ -222,7 +253,6 @@ a { color: var(--accent); text-underline-offset: 4px; }
 .review-actions .button { flex: 1 1 200px; margin-top: 0; }
 .confirmation-price { overflow-wrap: anywhere; }
 .reservation-form .button:disabled, .review-actions .button:disabled { opacity: .65; cursor: wait; }
-.prototype-footer { margin: var(--space-6) 0 0; color: var(--muted); font-size: 13px; text-align: center; }
 .contact-trap-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .contact-trap { width: 1px; height: 1px; }
 .contact-page {
@@ -322,6 +352,8 @@ a { color: var(--accent); text-underline-offset: 4px; }
 .form .check input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--accent); }
 .small { align-self: start; font-size: 14px; }
 @media (max-width: 760px) {
+  .trial-notice { padding: 6px 16px; font-size: 12.5px; }
+  .course-facts div { grid-template-columns: 6.5em 1fr; gap: var(--space-3); }
   .top { min-height: 60px; gap: 8px; padding-inline: 16px; }
   .logo { font-size: 21px; }
   .main-nav { order: 3; width: 100%; justify-content: flex-start; border-top: 1px solid var(--line); }
