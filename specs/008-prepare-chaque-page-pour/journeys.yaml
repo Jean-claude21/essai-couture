@@ -1,39 +1,50 @@
 lang: fr
 journeys:
-  - name: "Accueil et contact FR et EN"
+  - name: "Accueil et contact en français puis en anglais"
     criteria: [1, 2]
-    steps:
-      - goto: /?lang=fr
-      - shot: "accueil-fr"
-      - goto: /?lang=en
-      - shot: "accueil-en"
-      - goto: /contact?lang=fr
-      - shot: "contact-fr"
-      - goto: /contact?lang=en
-      - shot: "contact-en"
-  - name: "Pages légales FR et EN"
-    criteria: [1, 2]
-    steps:
-      - goto: /legal/notice?lang=fr
-      - shot: "mentions-fr"
-      - goto: /legal/notice?lang=en
-      - shot: "mentions-en"
-      - goto: /legal/privacy?lang=fr
-      - shot: "confidentialite-fr"
-      - goto: /legal/privacy?lang=en
-      - shot: "confidentialite-en"
-  - name: "Liens de langue et aucune indexation"
-    criteria: [3, 4]
     steps:
       - goto: /
-      - shot: "accueil-liens"
+      - shot: "accueil-fr"
       - goto: /contact
-      - shot: "contact-liens"
+      - shot: "contact-fr"
+      - click: "EN"
+      - see: "Write to us"
+      - shot: "contact-en"
+      - goto: /
+      - see: "Sewing, one first stitch at a time."
+      - shot: "accueil-en"
+  - name: "Mentions légales et confidentialité en français puis en anglais"
+    criteria: [1, 2]
+    steps:
+      - goto: /legal/notice
+      - shot: "mentions-fr"
       - goto: /legal/privacy
-      - shot: "confidentialite-liens"
-      - goto: /page-qui-n-existe-pas?lang=fr
+      - shot: "confidentialite-fr"
+      - click: "EN"
+      - see: "Privacy"
+      - shot: "confidentialite-en"
+      - goto: /legal/notice
+      - see: "Legal notice"
+      - shot: "mentions-en"
+  - name: "Liens de langue et page introuvable non indexée"
+    criteria: [3]
+    steps:
+      - goto: /
+      - shot: "accueil-liens-fr"
+      - goto: /page-qui-n-existe-pas
       - see: "Cette page n’existe pas."
       - shot: "404-fr"
-      - goto: /page-qui-n-existe-pas?lang=en
+      - click: "EN"
       - see: "This page does not exist."
       - shot: "404-en"
+      - goto: /contact
+      - shot: "contact-liens-en"
+  - name: "Aucun plan du site publié"
+    criteria: [4]
+    steps:
+      - goto: /sitemap.xml
+      - see: "Cette page n’existe pas."
+      - shot: "plan-du-site-fr"
+      - click: "EN"
+      - see: "This page does not exist."
+      - shot: "plan-du-site-en"
