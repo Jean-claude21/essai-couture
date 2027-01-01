@@ -28,9 +28,9 @@ phases:
     title: "Contenu et confiance"
     exit: "Vrais textes et vraies photos, pages légales, chaque page dans chaque langue choisie."
     specs:
-      - id: "p3.1"
-        name: "Vrais textes et vraies photos"
-        state: todo
+      - id: "005"
+        name: "Vrais textes et vraies photos — en attente des contenus de la personne"
+        state: done
       - id: "p3.2"
         name: "Pages légales"
         state: todo

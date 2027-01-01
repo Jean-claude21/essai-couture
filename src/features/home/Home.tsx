@@ -4,6 +4,8 @@ import { validateReservationEmail } from '@/features/reservation/domain.ts';
 import { reservePlace } from '@/features/reservation/server.ts';
 import { homeTexts } from './texts.ts';
 
+const LESSONS = ['lesson1', 'lesson2', 'lesson3', 'lesson4', 'lesson5', 'lesson6'] as const;
+
 type Step = 'offer' | 'reservation' | 'review' | 'confirmation';
 type FormError = 'required' | 'invalid' | 'unavailable' | null;
 
@@ -66,7 +68,6 @@ export function Home() {
             <div>
               <span className="price-caption">{t('priceLabel')}</span>
               <strong className="price">{t('price')}</strong>
-              <span className="payment-note">{t('paymentNote')}</span>
             </div>
             <a className="button button-primary" href="#inscription">
               {t('reserveButton')}
@@ -92,15 +93,32 @@ export function Home() {
         <div className="offer-heading">
           <h2 id="offer-title">{t('offerHeading')}</h2>
           <p>{t('offerCopy')}</p>
+          <dl className="course-facts" aria-label={t('factsLabel')}>
+            <div>
+              <dt>{t('formatTerm')}</dt>
+              <dd>{t('formatValue')}</dd>
+            </div>
+            <div>
+              <dt>{t('audienceTerm')}</dt>
+              <dd>{t('audienceValue')}</dd>
+            </div>
+            <div>
+              <dt>{t('equipmentTerm')}</dt>
+              <dd>{t('equipmentValue')}</dd>
+            </div>
+            <div>
+              <dt>{t('priceTerm')}</dt>
+              <dd>{t('price')}</dd>
+            </div>
+          </dl>
         </div>
-        <div className="offer-details">
-          <h3>{t('detailTitle')}</h3>
-          <ul>
-            <li>{t('detailOnline')}</li>
-            <li>{t('detailBeginner')}</li>
-            <li>{t('detailPrice')}</li>
-          </ul>
-          <p className="pending-note">{t('detailsPending')}</p>
+        <div className="lessons">
+          <h3>{t('lessonsTitle')}</h3>
+          <ol>
+            {LESSONS.map((key) => (
+              <li key={key}>{t(key)}</li>
+            ))}
+          </ol>
         </div>
       </section>
 
@@ -206,7 +224,6 @@ export function Home() {
           </div>
         ) : null}
       </section>
-      <p className="prototype-footer">{t('footerNote')}</p>
     </div>
   );
 }

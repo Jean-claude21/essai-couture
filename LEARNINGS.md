@@ -45,3 +45,7 @@ A browser-only error can live in the module graph even when server-rendered HTML
 ## 2026-12-31 · 004 validation-review follow-up
 
 A validation journey can time out because its supposedly invalid test value is actually valid; verify test inputs against the same field rules before changing application behavior. Keep the separate phone journey for every visible error state required on a phone.
+
+## 2027-01-01 · 005
+
+When a person approves real content, look for every existing text it contradicts, not only the placeholder they named: a new « no payment will be requested » notice made « pay later » false in three places (hero, details, confirmation). Put notices meant for every page in the shared root layout, and add a content test that fails if placeholder phrases come back.

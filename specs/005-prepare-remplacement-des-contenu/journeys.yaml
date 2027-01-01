@@ -1,0 +1,31 @@
+lang: fr
+journeys:
+  - name: "Bandeau site d’essai sur chaque page, au téléphone"
+    criteria: [1]
+    device: phone
+    steps:
+      - goto: /
+      - see: "Site d’essai : ce cours n’est pas en vente et aucune somme ne sera demandée."
+      - shot: "accueil-bandeau-telephone"
+      - click: "Contact"
+      - see: "Site d’essai : ce cours n’est pas en vente et aucune somme ne sera demandée."
+      - shot: "contact-bandeau-telephone"
+  - name: "Programme approuvé, au téléphone"
+    criteria: [2, 3]
+    device: phone
+    steps:
+      - goto: /
+      - click: "Le cours"
+      - see: "Six leçons en vidéo, à suivre à son rythme."
+      - see: "Les personnes qui n’ont jamais cousu"
+      - see: "Une machine à coudre simple"
+      - see: "Ta première housse de coussin"
+      - shot: "programme-telephone"
+  - name: "Programme approuvé, sur ordinateur"
+    criteria: [2, 3]
+    steps:
+      - goto: /
+      - see: "49 €"
+      - see: "Choisir son tissu et son matériel"
+      - see: "Les coutures solides"
+      - shot: "programme-ordinateur"
