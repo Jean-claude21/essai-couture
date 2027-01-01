@@ -89,3 +89,7 @@ Real-database tests skip without `TEST_DATABASE_URL`: run them with `TEST_DATABA
 ## 2027-01-01 · 012
 
 For a conversion goal, first count the gestures between the main button and a saved record in the code: an intermediate button that reveals a field asks nothing and is the cheapest step to remove, without touching texts or counting. Pono's look tool refuses `/#anchor`; a full-page capture of `/` already shows the bottom section. A server render test (`renderToString(createElement(Home))`) proves what a visitor sees first without a browser.
+
+## 2027-01-01 · 014
+
+For a second conversion trial, keep counting gestures from where the first one stopped: a review screen that only repeats what was typed is a drop-off point (visitors think they are done). Reuse an existing button label for the merged step, so no new wording and no new promise enter the page, and list the counting files in the spec to prove with `git diff --stat` that none was touched.
