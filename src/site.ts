@@ -18,7 +18,12 @@ export interface Site {
   /** Where the site is hosted (known once it is online). The address is shown only when given. */
   host: { name: string; address: string };
   /** Services that handle visitors' data for the publisher (e-mail sending, payment…). */
-  processors: { name: string; country: string; purpose: { fr: string; en: string } }[];
+  processors: {
+    name: string;
+    /** Where it handles the data: one text, or one per language when its name changes. */
+    country: string | { fr: string; en: string };
+    purpose: { fr: string; en: string };
+  }[];
   /** What a visitor must know first (a trial site, nothing for sale…), said at the top of both pages. */
   notes?: { fr: string; en: string }[];
   /** Terms of use exist only when the person asked for them. */
@@ -58,7 +63,7 @@ export const site: Site = {
     },
     {
       name: 'Neon, Inc.',
-      country: 'Francfort, Allemagne',
+      country: { fr: 'Francfort, Allemagne', en: 'Frankfurt, Germany' },
       purpose: {
         fr: 'héberge la base de données du projet, où sont enregistrées les réservations et les messages de contact',
         en: 'hosts the project database, where reservations and contact messages are recorded',
