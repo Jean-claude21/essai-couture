@@ -8,5 +8,7 @@ Précision de la personne : elle n’achète pas de nom de domaine, le site gard
 
 1. Chaque page (accueil, contact, mentions légales, confidentialité) a, en français et en anglais, un titre d’onglet et une description propres, écrits dans la langue de la page.
 2. Les titres et descriptions anglais ne contiennent aucun fait absent de la version française.
-3. Chaque page indique aux moteurs sa version dans l’autre langue (`?lang=fr` / `?lang=en`, à l’adresse où le site est servi), et la page 404 demande à ne pas être indexée.
-4. Aucune page n’est indexable (balise `robots` et en-tête `X-Robots-Tag` « noindex »), aucun plan du site n’est publié, et ce choix est écrit dans DECISIONS.md : rien n’attend le nom de domaine.
+3. Chaque page indique aux moteurs sa version dans l’autre langue, et la page 404 demande à ne pas être indexée.
+4. Le plan du site et les adresses complètes ne sont pas publiés tant que le nom de domaine n’est pas donné, et le spec le dit comme étant en attente de la personne.
+
+Lecture selon la parole de la personne : il n’y aura pas de nom de domaine, donc le plan du site et les adresses complètes ne sont jamais publiés ; rien n’attend d’elle. Les liens de langue pointent vers `?lang=fr` / `?lang=en` à l’adresse où le site est servi, et aucune page n’est indexée (balise `robots` et en-tête `X-Robots-Tag` « noindex », D-019).
