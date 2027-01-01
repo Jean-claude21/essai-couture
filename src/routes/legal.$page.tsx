@@ -3,6 +3,8 @@ import { availableLegalPages, isLegalPage } from '@/features/legal/domain.ts';
 import { getAudience } from '@/features/legal/audience.ts';
 import { LegalPage } from '@/features/legal/LegalPage.tsx';
 import { legalTexts } from '@/features/legal/texts.ts';
+import { format } from '@/platform/i18n.ts';
+import { pageHead } from '@/platform/seo.ts';
 import { site } from '@/site.ts';
 
 export const Route = createFileRoute('/legal/$page')({
@@ -13,9 +15,15 @@ export const Route = createFileRoute('/legal/$page')({
   },
   head: ({ match, params }) => {
     const texts = legalTexts[match.context.lang];
-    return {
-      meta: [{ title: isLegalPage(params.page) ? `${texts[params.page]} — ${site.name}` : site.name }],
-    };
+    if (!isLegalPage(params.page) || !availableLegalPages(site).includes(params.page)) return {};
+    // The path comes from the fixed list of legal pages, not from the address typed.
+    return pageHead(
+      {
+        title: texts[`${params.page}Title`],
+        description: format(texts[`${params.page}Description`], { name: site.publisher.name }),
+      },
+      `/legal/${params.page}`,
+    );
   },
   loader: () => getAudience(),
   component: () => {

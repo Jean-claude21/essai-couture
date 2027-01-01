@@ -12,6 +12,7 @@ export const shellTexts = defineTexts({
     language: 'Langue',
     legal: 'Informations légales',
     notFound: 'Cette page n’existe pas.',
+    notFoundTitle: 'Page introuvable — Essai couture',
     backHome: 'Revenir à l’accueil',
   },
   en: {
@@ -24,6 +25,7 @@ export const shellTexts = defineTexts({
     language: 'Language',
     legal: 'Legal information',
     notFound: 'This page does not exist.',
+    notFoundTitle: 'Page not found — Essai couture',
     backHome: 'Back to the home page',
   },
 });

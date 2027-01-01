@@ -65,3 +65,19 @@ A journey over 15 steps is not played at all, so its criterion shows on no captu
 ## 2027-01-01 · 007 verifier follow-up
 
 A phone capture shows the viewport, not the whole page: a message put at the bottom of a form (contact confirmation) stays below the fold and the verifier never sees it. Show a form's confirmation next to its button and scroll it into view, so the capture holds the confirmation, the e-mail sentence and its link together. When a criterion compares languages, a journey opened in English can click « FR » and capture the French states as well, so both versions sit on screen.
+
+## 2027-01-01 · 008
+
+A root `head()` in TanStack Start runs before child matches settle: on a 404 the root is the only match, and on a child that throws `notFound()` in `beforeLoad` the root carries the error and the child is still `pending`; `status === 'notFound'` is never seen. Detect a missing page with `matches.length < 2 || matches.some(m => m.error …)`, then read the served HTML with curl on a built server (spare port) for each page, the 404 and a refused child route. `hreflang` needs one address per language: with a cookie-based language, a query parameter read before the cookie gives it without changing routes, and the request's own origin gives the absolute address without a domain name in the code.
+
+## 2027-01-01 · 008 security follow-up
+
+Never build an absolute address from the request (`Host`, `X-Forwarded-Host`, `location.pathname`): a forged header or a path like `//other.site/contact` ends up in the page's links. Take the origin from the host's build settings (Netlify sets `URL` at build time) through Vite `define`, and let each route pass its own fixed path. Check it with curl on a built server and forged `Host` / `X-Forwarded-Host` headers, with `--path-as-is`. A route that gives its own `links` in `head()` removes the need for the root to guess which page is missing.
+
+## 2027-01-01 · 008 journeys follow-up
+
+Pono's journey player and look tool take a path only: `goto: /contact?lang=en` is played as the path `/contact%3Flang=en`, so every step fell on the French 404 while the site answered correctly. Before changing the code, request that exact encoded path with curl and replay the journey in a real browser. In a journey, open the plain path and reach the other language with the site's own « EN » / « FR » button (it keeps the choice for the next `goto`). A missing sitemap is shown on screen with `goto: /sitemap.xml` on the 404, in both languages.
+
+## 2027-01-01 · 008 re-check
+
+When the person answers a question a criterion was waiting on, rewrite that criterion with their words so it can be checked on screen; keeping the original wording "verbatim" leaves a criterion no verifier can pass. Re-check without touching the site: tests, typecheck, build, then curl each page in both languages on a built server (spare port) for title, description, `hreflang`, `robots` and `X-Robots-Tag`.

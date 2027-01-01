@@ -10,6 +10,13 @@ export const legalTexts = defineTexts({
     terms: 'Conditions d’utilisation',
     updated: 'Mis à jour le {date}',
     seePrivacy: 'Voir la confidentialité : les données enregistrées et vos droits',
+    noticeTitle: 'Mentions légales — Essai couture',
+    noticeDescription: 'Mentions légales du site d’essai Essai couture : éditeur, contact et hébergeur.',
+    privacyTitle: 'Confidentialité — Essai couture',
+    privacyDescription:
+      'Confidentialité du site d’essai Essai couture : données enregistrées, durée de conservation, cookies, prestataires et vos droits.',
+    termsTitle: 'Conditions d’utilisation — Essai couture',
+    termsDescription: 'Conditions d’utilisation du site Essai couture, publié par {name}.',
   },
   en: {
     notice: 'Legal notice',
@@ -17,6 +24,13 @@ export const legalTexts = defineTexts({
     terms: 'Terms of use',
     updated: 'Updated on {date}',
     seePrivacy: 'See the privacy page: the data recorded and your rights',
+    noticeTitle: 'Legal notice — Essai couture',
+    noticeDescription: 'Legal notice of the Essai couture trial site: publisher, contact and host.',
+    privacyTitle: 'Privacy — Essai couture',
+    privacyDescription:
+      'Privacy on the Essai couture trial site: data recorded, how long it is kept, cookies, processors and your rights.',
+    termsTitle: 'Terms of use — Essai couture',
+    termsDescription: 'Terms of use of the Essai couture site, published by {name}.',
   },
 });
 

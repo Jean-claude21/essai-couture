@@ -39,8 +39,12 @@ phases:
         state: done
   - id: "p4"
     title: "En ligne"
-    exit: "Le site vit à son adresse et se trouve."
+    exit: "Le site vit à l’adresse gratuite de l’hébergeur ; site d’essai, il n’est pas indexé."
     specs:
+      - id: "008"
+        name: "Moteurs de recherche, sans nom de domaine : titres, descriptions, liens FR/EN, aucune page indexée"
+        state: done
       - id: "p4.1"
-        name: "Adresse et moteurs de recherche"
+        name: "Mise en ligne à l’adresse gratuite de l’hébergeur"
         state: todo
+        after: ["008"]
