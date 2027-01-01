@@ -9,6 +9,6 @@ Précision de la personne : elle n’achète pas de nom de domaine, le site gard
 1. Chaque page (accueil, contact, mentions légales, confidentialité) a, en français et en anglais, un titre d’onglet et une description propres, écrits dans la langue de la page.
 2. Les titres et descriptions anglais ne contiennent aucun fait absent de la version française.
 3. Chaque page indique aux moteurs sa version dans l’autre langue, et la page 404 demande à ne pas être indexée.
-4. Le plan du site et les adresses complètes ne sont pas publiés tant que le nom de domaine n’est pas donné, et le spec le dit comme étant en attente de la personne.
+4. Aucun plan du site n’est publié : l’adresse /sitemap.xml donne la page introuvable, et le spec ne dit rien en attente d’une réponse de la personne.
 
-Lecture selon la parole de la personne : il n’y aura pas de nom de domaine, donc le plan du site et les adresses complètes ne sont jamais publiés ; rien n’attend d’elle. Les liens de langue pointent vers `?lang=fr` / `?lang=en` à l’adresse gratuite donnée par l’hébergeur à la construction, jamais à une adresse venue du visiteur (D-022) ; la page introuvable a son titre et sa description dans chaque langue, et aucune page n’est indexée (balise `robots` et en-tête `X-Robots-Tag` « noindex », D-019).
+Critère 4 corrigé selon la réponse de la personne : pas de nom de domaine, le site garde l’adresse gratuite de l’hébergeur. Les liens de langue pointent vers `?lang=fr` / `?lang=en` à cette adresse, donnée à la construction, jamais à une adresse venue du visiteur (D-022) ; aucune page n’est indexée (balise `robots` et en-tête `X-Robots-Tag` « noindex », D-019).

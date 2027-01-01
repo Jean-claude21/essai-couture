@@ -177,3 +177,11 @@ Context: Une remarque de sécurité : les liens `hreflang` de D-020 étaient con
 Decision: L’adresse du site vient de l’hébergeur au moment de la construction : `URL` (posée par Netlify, l’adresse gratuite) ou `SITE_URL` pour un autre hôte, vérifiée (`src/platform/origin.ts`, http(s) seulement, sans identifiants) et figée par `vite.config.ts`. Sans elle (aperçu, tests), les liens restent relatifs au site (`/contact?lang=en`). Le chemin est celui, fixe, de chaque route (`/`, `/contact`, `/legal/<page>` pris dans la liste des pages légales) ; `languageLinks` refuse tout autre chemin. La 404 et une page légale refusée n’ont pas de liens, mais leur propre titre et description, dans leur langue (« Page introuvable » / « Page not found »). Remplace la partie « adresse de la requête » de D-020.
 
 Why: Rien de ce qu’envoie le visiteur n’entre dans l’en-tête de la page ; l’adresse reste celle de l’hébergeur sans être écrite dans le code, et un test l’assure.
+
+## D-023 — Critère 4 de 008 réécrit selon la réponse de la personne (2027-01-01, 008)
+
+Context: Le critère 4 parlait d’un plan du site et d’adresses complètes « en attente du nom de domaine ». La personne a répondu qu’elle n’achète pas de nom de domaine et que rien n’attend d’elle.
+
+Decision: Le critère devient : aucun plan du site n’est publié, `/sitemap.xml` donne la page introuvable, et le spec ne dit rien en attente de la personne. Le site n’est pas changé ; le spec reste `done`.
+
+Why: Un critère « en attente » ne pouvait jamais être vérifié ; la réponse de la personne le rend vérifiable à l’écran (parcours « Aucun plan du site publié »).

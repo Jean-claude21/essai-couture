@@ -77,3 +77,7 @@ Never build an absolute address from the request (`Host`, `X-Forwarded-Host`, `l
 ## 2027-01-01 · 008 journeys follow-up
 
 Pono's journey player and look tool take a path only: `goto: /contact?lang=en` is played as the path `/contact%3Flang=en`, so every step fell on the French 404 while the site answered correctly. Before changing the code, request that exact encoded path with curl and replay the journey in a real browser. In a journey, open the plain path and reach the other language with the site's own « EN » / « FR » button (it keeps the choice for the next `goto`). A missing sitemap is shown on screen with `goto: /sitemap.xml` on the 404, in both languages.
+
+## 2027-01-01 · 008 re-check
+
+When the person answers a question a criterion was waiting on, rewrite that criterion with their words so it can be checked on screen; keeping the original wording "verbatim" leaves a criterion no verifier can pass. Re-check without touching the site: tests, typecheck, build, then curl each page in both languages on a built server (spare port) for title, description, `hreflang`, `robots` and `X-Robots-Tag`.
