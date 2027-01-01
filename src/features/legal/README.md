@@ -5,9 +5,9 @@ The legal notice, the privacy policy and the terms of use, built only from the f
 
 | Page    | Needs                                                     |
 | ------- | --------------------------------------------------------- |
-| notice  | publisher name, address and e-mail; host name and address |
+| notice  | publisher name and e-mail; host name (addresses shown when given, D-015) |
 | privacy | publisher name and e-mail; `legalUpdated`                 |
-| terms   | publisher name and e-mail; `legalUpdated`                 |
+| terms   | publisher name and e-mail; `legalUpdated`; `terms: true`  |
 
 When a feature collects data, sets a cookie or uses a processor, add it to `dataUses`, `cookies`
 or `processors` in `src/site.ts`, and move `legalUpdated` to today.

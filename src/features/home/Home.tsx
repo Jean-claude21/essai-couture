@@ -177,7 +177,9 @@ export function Home() {
             <button className="button button-primary" type="submit" disabled={saving}>
               {saving ? t('savingButton') : t('signupButton')}
             </button>
-            <p className="data-notice" id="data-notice">{t('dataNotice')}</p>
+            <p className="data-notice" id="data-notice">
+              {t('dataNotice')} <a href="/legal/privacy">{t('privacyLink')}</a>
+            </p>
           </form>
         ) : null}
         {step === 'review' ? (

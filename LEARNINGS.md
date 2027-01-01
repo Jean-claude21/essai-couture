@@ -49,3 +49,7 @@ A validation journey can time out because its supposedly invalid test value is a
 ## 2027-01-01 · 005
 
 When a person approves real content, look for every existing text it contradicts, not only the placeholder they named: a new « no payment will be requested » notice made « pay later » false in three places (hero, details, confirmation). Put notices meant for every page in the shared root layout, and add a content test that fails if placeholder phrases come back.
+
+## 2027-01-01 · 006
+
+Legal facts come in two layers: what the person gives (publisher, host, retention) and what only the code can tell (cookie name and max-age, whether visits are measured, where errors go, which forms exist). Read the second in the source, not in the starter's defaults, and test both pages in both languages against the project's own `site.ts`. When a required-by-starter fact such as an address is missing, show the page without it rather than inventing it, and list it in the spec as still to ask.

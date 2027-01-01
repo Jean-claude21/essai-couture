@@ -1,0 +1,7 @@
+- [x] Créer les pages mentions légales et confidentialité en français et en anglais, lisibles d’abord sur téléphone.
+- [x] Ajouter les liens vers ces pages dans le pied de page commun.
+- [x] Décrire dans la confidentialité les données réellement enregistrées par les formulaires de réservation et de contact, ainsi que le cookie « lang », la mesure des visites, les avis et les erreurs techniques, lus dans le code.
+- [x] Lister dans le spec les informations légales à demander à la personne (les provisoires sont devenues inutiles : la personne a tout approuvé).
+- [x] Ajouter un test de contenu qui échoue si une page légale manque dans l’une des deux langues.
+- [x] Ajouter sous chaque formulaire la phrase sur l’usage de l’e-mail et le lien vers la confidentialité.
+- [x] Ajouter la leçon à LEARNINGS.md et le changement de plan à .pono/plan.yaml.
