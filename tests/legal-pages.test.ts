@@ -41,6 +41,25 @@ describe('legal pages of Essai couture (spec 006)', () => {
     expect(en).toContain('nothing is for sale');
   });
 
+  it('says what is counted and kept since spec 010, and nothing that became false', () => {
+    const fr = text('privacy', 'fr');
+    expect(fr).toContain('Ce site compte lui-même ses visites');
+    expect(fr).toContain('il garde un seul nombre, le total des visites commencées');
+    expect(fr).toContain('Aucun cookie, aucune adresse IP, aucune page, aucun identifiant n’est gardé');
+    expect(fr).toContain('Avis laissés avec « Donner mon avis » et la page concernée');
+    expect(fr).toContain('douze mois, puis ils sont effacés');
+    expect(fr).toContain('Pono lit seulement des totaux');
+    expect(fr).toContain('les avis et les totaux de visites');
+    expect(fr).not.toContain('ne mesure pas ses visites');
+    expect(fr).not.toContain('pas de formulaire d’avis');
+    const en = text('privacy', 'en');
+    expect(en).toContain('This site counts its own visits');
+    expect(en).toContain('Feedback left with “Give feedback”');
+    expect(en).toContain('Pono reads only totals');
+    expect(en).not.toContain('does not measure its visits');
+    expect(en).not.toContain('has no feedback form');
+  });
+
   it('shows only the given facts in the legal notice', () => {
     const fr = text('notice', 'fr');
     expect(fr).toContain('Kete (kete.digital)');

@@ -81,3 +81,7 @@ Pono's journey player and look tool take a path only: `goto: /contact?lang=en` i
 ## 2027-01-01 · 008 re-check
 
 When the person answers a question a criterion was waiting on, rewrite that criterion with their words so it can be checked on screen; keeping the original wording "verbatim" leaves a criterion no verifier can pass. Re-check without touching the site: tests, typecheck, build, then curl each page in both languages on a built server (spare port) for title, description, `hreflang`, `robots` and `X-Robots-Tag`.
+
+## 2027-01-01 · 010
+
+Real-database tests skip without `TEST_DATABASE_URL`: run them with `TEST_DATABASE_URL="$DATABASE_URL"` (each test gets its own schema, then drops it) and check the count of tests, so a skip is not mistaken for a pass. To prove the figures as Pono reads them, mock `db()` with `vi.mock('@/platform/db.ts')` onto the test database and call `answerFigures` with the project's own `src/figures.ts`: keys, totals, period limits and "totals only" are checked in one place. Check `/api/arrival` on a built server with curl: it answers 204 to everyone, so read `visit_hours` to see what was really counted, then remove the test hour.

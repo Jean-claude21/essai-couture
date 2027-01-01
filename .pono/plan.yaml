@@ -48,3 +48,6 @@ phases:
         name: "Mise en ligne à l’adresse gratuite de l’hébergeur"
         state: todo
         after: ["008"]
+      - id: "010"
+        name: "Compter : Visites, Inscriptions pour 100 visites, Problèmes signalés"
+        state: done
