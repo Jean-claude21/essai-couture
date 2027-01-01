@@ -6,6 +6,7 @@ import '@fontsource/dm-sans/600.css';
 import '@fontsource/dm-sans/700.css';
 import '@fontsource/dm-serif-display/400.css';
 import css from '@/design/site.css?url';
+import { Feedback } from '@/features/feedback/Feedback.tsx';
 import { LegalLinks } from '@/features/legal/LegalLinks.tsx';
 import { chooseLang, LangContext, LANGS, useLang, useT, type Lang } from '@/platform/i18n.ts';
 import { getLang } from '@/platform/lang.ts';
@@ -106,6 +107,7 @@ function Footer() {
       <nav aria-label={t('legal')}>
         <LegalLinks />
       </nav>
+      <Feedback />
       <span>© {site.name}</span>
     </footer>
   );

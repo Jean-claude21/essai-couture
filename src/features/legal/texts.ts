@@ -98,36 +98,56 @@ export function legalSections(
                   : 'This site collects no personal data.',
               ],
       },
-      // Said by the application itself: whether this version counts its visits is read at run time.
+      // Said by the application itself: it counts its own visits (spec 010), and whether this version
+      // also tells an audience tool is read at run time.
       {
         title: fr ? 'Mesure d’audience' : 'Audience measurement',
-        lines: audience
-          ? [
-              format(
+        lines: [
+          fr
+            ? 'Ce site compte lui-même ses visites, dans la base du projet : pour chaque heure, il garde un seul nombre, le total des visites commencées. Aucun cookie, aucune adresse IP, aucune page, aucun identifiant n’est gardé.'
+            : 'This site counts its own visits, in the project database: for each hour it keeps one number only, the total of visits that began. No cookie, no IP address, no page and no identifier is kept.',
+          fr
+            ? 'Une visite est une arrivée depuis un autre site ou une adresse tapée : passer d’une page à l’autre ou recharger la page ne compte pas. Les robots qui disent leur nom ne sont pas comptés, ni les navigateurs qui demandent à ne pas être suivis.'
+            : 'A visit is an arrival from another site or a typed address: going from page to page or reloading does not count. Robots that say their name are not counted, nor browsers that ask not to be tracked.',
+          ...(audience
+            ? [
+                format(
+                  fr
+                    ? 'Pour savoir quelles pages sont lues, ce site envoie aussi chaque page vue à {name} ({host}), sans cookie et sans rien garder dans votre navigateur.'
+                    : 'To know which pages are read, this site also tells each page seen to {name} ({host}), without a cookie and without keeping anything in your browser.',
+                  { ...audience },
+                ),
                 fr
-                  ? 'Pour savoir quelles pages sont lues, ce site envoie chaque page vue à {name} ({host}), sans cookie et sans rien garder dans votre navigateur.'
-                  : 'To know which pages are read, this site tells each page seen to {name} ({host}), without a cookie and without keeping anything in your browser.',
-                { ...audience },
-              ),
-              fr
-                ? 'Avec la page partent le site d’où vous venez, la langue, la taille de l’écran, le type de navigateur et, comme pour toute connexion, votre adresse IP. Ce que vous écrivez n’est jamais envoyé.'
-                : 'With the page go the site you come from, the language, the size of the screen, the kind of browser and, as with any connection, your IP address. What you type is never sent.',
-              fr
-                ? 'Si votre navigateur demande à ne pas être suivi, rien n’est envoyé.'
-                : 'If your browser asks not to be tracked, nothing is sent.',
-            ]
-          : [
-              fr
-                ? 'Ce site ne mesure pas ses visites : aucune page vue n’est transmise à un outil de mesure d’audience.'
-                : 'This site does not measure its visits: no page seen is passed to an audience tool.',
-            ],
+                  ? 'Avec la page partent le site d’où vous venez, la langue, la taille de l’écran, le type de navigateur et, comme pour toute connexion, votre adresse IP. Ce que vous écrivez n’est jamais envoyé.'
+                  : 'With the page go the site you come from, the language, the size of the screen, the kind of browser and, as with any connection, your IP address. What you type is never sent.',
+                fr
+                  ? 'Si votre navigateur demande à ne pas être suivi, rien n’est envoyé.'
+                  : 'If your browser asks not to be tracked, nothing is sent.',
+              ]
+            : [
+                fr
+                  ? 'Aucune page vue n’est transmise à un outil de mesure d’audience.'
+                  : 'No page seen is passed to an audience tool.',
+              ]),
+        ],
       },
       {
         title: fr ? 'Avis' : 'Feedback',
         lines: [
           fr
-            ? 'Ce site n’a pas de formulaire d’avis : aucun avis n’est recueilli ni enregistré.'
-            : 'This site has no feedback form: no feedback is collected or recorded.',
+            ? 'Le bouton « Donner mon avis », en bas de chaque page, envoie le type d’avis choisi (un problème, une idée, ce qui vous plaît), vos mots et le chemin de la page, sans ses paramètres. Ni nom ni adresse e-mail n’est demandé.'
+            : 'The “Give feedback” button, at the bottom of every page, sends the kind chosen (a problem, an idea, something you like), your words and the path of the page, without its parameters. No name or email address is asked.',
+          fr
+            ? 'Une fois le site en ligne, l’avis est aussi transmis à Pono, l’outil qui sert à construire et réparer ce site. Il n’est montré sur aucune page du site.'
+            : 'Once the site is online, the feedback is also passed to Pono, the tool used to build and repair this site. It is shown on no page of the site.',
+        ],
+      },
+      {
+        title: fr ? 'Chiffres du site' : 'Site figures',
+        lines: [
+          fr
+            ? 'Pono lit seulement des totaux sur une période : le nombre de réservations, de visites, de réservations pour 100 visites et de problèmes signalés. Aucune adresse e-mail, aucun message, aucun avis ni aucune ligne de la base n’en fait partie.'
+            : 'Pono reads only totals over a period: the number of reservations, of visits, of reservations per 100 visits and of problems reported. No email address, message, feedback or database row is part of them.',
         ],
       },
       {

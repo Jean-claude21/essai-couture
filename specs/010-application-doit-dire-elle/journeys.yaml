@@ -1,0 +1,28 @@
+lang: fr
+journeys:
+  - name: "Signaler un problème avec « Donner mon avis »"
+    criteria: [3]
+    device: phone
+    steps:
+      - goto: /
+      - click: "Donner mon avis"
+      - shot: "formulaire d’avis ouvert"
+      - check: "Un problème"
+      - fill: "Dites-le avec vos mots"
+        with: "Essai du 1er janvier 2027 : test du signalement d’un problème."
+      - click: "Envoyer"
+      - see: "Merci, votre avis est arrivé."
+      - shot: "avis arrivé"
+  - name: "La confidentialité dit ce qui est compté et gardé"
+    criteria: [4, 5]
+    steps:
+      - goto: /legal/privacy
+      - see: "Ce site compte lui-même ses visites"
+      - see: "Aucun cookie, aucune adresse IP, aucune page, aucun identifiant n’est gardé."
+      - see: "Avis laissés avec « Donner mon avis » et la page concernée"
+      - see: "Pono lit seulement des totaux sur une période"
+      - shot: "confidentialité en français"
+      - click: "EN"
+      - see: "This site counts its own visits"
+      - see: "Pono reads only totals over a period"
+      - shot: "privacy in English"
