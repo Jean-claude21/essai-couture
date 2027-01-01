@@ -55,3 +55,7 @@ phases:
         name: "Inscriptions pour 100 visites : vers 3 % (essai 1/6) — formulaire de réservation ouvert d’emblée"
         state: done
         after: ["010"]
+      - id: "014"
+        name: "Inscriptions pour 100 visites : vers 3 % (essai 2/6) — un seul bouton enregistre la réservation"
+        state: done
+        after: ["012"]

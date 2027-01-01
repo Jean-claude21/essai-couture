@@ -225,3 +225,11 @@ Context: Le but est « Inscriptions pour 100 visites » à 3 % sur 7 jours (lu :
 Decision: Une seule amélioration : le champ « Votre e-mail » et son bouton sont affichés dès l’arrivée, à côté du titre « Réserver une place » ; l’étape « Commencer la réservation » disparaît (« Réserver une autre place » revient aussi au formulaire). La vérification de l’adresse, la confirmation, les textes, le prix et le comptage (`src/figures.ts`, `features/reservation/`) ne changent pas.
 
 Why: Une étape qui ne demande rien et n’apprend rien au visiteur est la friction la plus nette du parcours, et « Ce que le formulaire demande » est dans ce que la personne permet de changer. Le retrait ne touche ni aux mots (aucune promesse ajoutée) ni à la façon de compter. Un changement du chiffre après cet essai ne prouvera pas à lui seul qu’il en est la cause.
+
+## D-029 — Essai 2/6 : un seul bouton enregistre la réservation (2027-01-01, 014)
+
+Context: Le but est « Inscriptions pour 100 visites » à 3 % sur 7 jours (lu : 2,4 %, 1,4 % avant l’essai 1). L’essai 1 (D-028) a ouvert le champ e-mail d’emblée ; le chiffre a monté ensuite, sans que cela prouve qu’il en soit la cause, et on ne le refait pas. Dans le code, après le champ, il restait deux gestes : « Vérifier mon e-mail » menait à un écran « Vérifiez votre adresse », puis « Confirmer ma réservation » enregistrait. Un visiteur qui quitte sur cet écran, ou croit avoir fini, n’est pas noté.
+
+Decision: Une seule amélioration : le bouton sous le champ, « Confirmer ma réservation » (texte déjà existant), enregistre directement ; l’écran de vérification et son bouton « Modifier l’adresse » disparaissent. L’adresse reste vérifiée dans le navigateur et sur le serveur, et l’écran « Votre place est réservée » montre l’adresse notée. Aucun texte nouveau ; aucun fichier de comptage touché (`src/figures.ts`, `src/features/reservation/`, `src/features/visits/`).
+
+Why: C’est le dernier geste qui ne demande rien de nouveau au visiteur entre son e-mail et l’enregistrement, et l’écart le plus probable entre « a saisi son e-mail » et « est inscrit ». Il prolonge la piste de l’essai 1 (moins de gestes) sans le répéter, reste dans « Ce que le formulaire demande », n’ajoute aucune promesse. Limite acceptée : une faute de frappe n’est plus relue avant l’enregistrement ; elle se voit sur l’écran de confirmation.
