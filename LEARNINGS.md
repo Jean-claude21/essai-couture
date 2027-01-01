@@ -69,3 +69,7 @@ A phone capture shows the viewport, not the whole page: a message put at the bot
 ## 2027-01-01 · 008
 
 A root `head()` in TanStack Start runs before child matches settle: on a 404 the root is the only match, and on a child that throws `notFound()` in `beforeLoad` the root carries the error and the child is still `pending`; `status === 'notFound'` is never seen. Detect a missing page with `matches.length < 2 || matches.some(m => m.error …)`, then read the served HTML with curl on a built server (spare port) for each page, the 404 and a refused child route. `hreflang` needs one address per language: with a cookie-based language, a query parameter read before the cookie gives it without changing routes, and the request's own origin gives the absolute address without a domain name in the code.
+
+## 2027-01-01 · 008 security follow-up
+
+Never build an absolute address from the request (`Host`, `X-Forwarded-Host`, `location.pathname`): a forged header or a path like `//other.site/contact` ends up in the page's links. Take the origin from the host's build settings (Netlify sets `URL` at build time) through Vite `define`, and let each route pass its own fixed path. Check it with curl on a built server and forged `Host` / `X-Forwarded-Host` headers, with `--path-as-is`. A route that gives its own `links` in `head()` removes the need for the root to guess which page is missing.

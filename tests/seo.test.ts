@@ -4,7 +4,9 @@ import { contactTexts } from '../src/features/contact/texts.ts';
 import { homeTexts } from '../src/features/home/texts.ts';
 import { legalTexts } from '../src/features/legal/texts.ts';
 import { chooseLang, pickLang } from '../src/platform/i18n.ts';
+import { originFrom } from '../src/platform/origin.ts';
 import { languageLinks, pageHead, ROBOTS } from '../src/platform/seo.ts';
+import { shellTexts } from '../src/platform/texts.ts';
 
 /** Each page's title and description, in each language, as its route gives them. */
 const pages = {
@@ -21,6 +23,7 @@ const pages = {
     title: legalTexts[l].privacyTitle,
     description: legalTexts[l].privacyDescription,
   }),
+  notFound: (l: 'fr' | 'en') => ({ title: shellTexts[l].notFoundTitle, description: shellTexts[l].notFound }),
 };
 
 describe('search engines (spec 008)', () => {
@@ -43,23 +46,42 @@ describe('search engines (spec 008)', () => {
     }
   });
 
-  it('a page head holds its title and description', () => {
-    expect(pageHead(pages.contact('en')).meta).toEqual([
-      { title: 'Write to us — Essai couture' },
-      { name: 'description', content: 'Write about the online sewing course for beginners.' },
-    ]);
+  it('a page head holds its title, description and language links', () => {
+    expect(pageHead(pages.contact('en'), '/contact')).toEqual({
+      meta: [
+        { title: 'Write to us — Essai couture' },
+        { name: 'description', content: 'Write about the online sewing course for beginners.' },
+      ],
+      links: languageLinks('/contact'),
+    });
   });
 
-  it('each page points to its version in the other language, at the address it is reached at', () => {
-    expect(languageLinks('https://essai.netlify.app', '/legal/privacy')).toEqual([
+  it('each page points to its version in the other language, at the address the host gave', () => {
+    expect(languageLinks('/legal/privacy', 'https://essai.netlify.app')).toEqual([
       { rel: 'alternate', hrefLang: 'fr', href: 'https://essai.netlify.app/legal/privacy?lang=fr' },
       { rel: 'alternate', hrefLang: 'en', href: 'https://essai.netlify.app/legal/privacy?lang=en' },
       { rel: 'alternate', hrefLang: 'x-default', href: 'https://essai.netlify.app/legal/privacy' },
     ]);
+    // Without an address from the host (preview, tests), the links stay on the site itself.
+    expect(languageLinks('/', '')[1]).toEqual({ rel: 'alternate', hrefLang: 'en', href: '/?lang=en' });
     // The address in a language opens the page in that language, whatever the cookie or browser says.
     expect(pickLang('lang=fr', 'fr-FR', 'en')).toBe('en');
     expect(pickLang('lang=en', 'en-GB', 'fr')).toBe('fr');
     expect(pickLang('lang=en', 'fr-FR', 'de')).toBe('en');
+  });
+
+  it('never builds a language link from an address the visitor chose (D-022)', () => {
+    // Only a route's own path: no other site, no protocol-relative path, no query or fragment.
+    for (const path of ['//evil.test/', '/\\evil.test', '/contact?x=1', '/a#b', '/%2F%2Fevil.test'])
+      expect(() => languageLinks(path as `/${string}`, ''), path).toThrow();
+    // The site's address comes from the host's build settings, never from Host or X-Forwarded-Host.
+    const code = ['src/routes/__root.tsx', 'src/platform/seo.ts', 'src/platform/lang.ts']
+      .map((file) => readFileSync(file, 'utf8'))
+      .join('\n');
+    expect(code).not.toMatch(/xForwardedHost|x-forwarded-host|getRequestHost|location\.pathname|\.origin\b/i);
+    expect(originFrom('https://essai-couture.netlify.app/')).toBe('https://essai-couture.netlify.app');
+    for (const bad of ['', 'javascript:alert(1)', 'https://a:b@evil.test', 'not an address', undefined])
+      expect(originFrom(bad), String(bad)).toBe('');
   });
 
   it('asks search engines to index no page, the 404 included, and publishes no sitemap', () => {

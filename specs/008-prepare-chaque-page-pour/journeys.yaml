@@ -1,0 +1,39 @@
+lang: fr
+journeys:
+  - name: "Accueil et contact FR et EN"
+    criteria: [1, 2]
+    steps:
+      - goto: /?lang=fr
+      - shot: "accueil-fr"
+      - goto: /?lang=en
+      - shot: "accueil-en"
+      - goto: /contact?lang=fr
+      - shot: "contact-fr"
+      - goto: /contact?lang=en
+      - shot: "contact-en"
+  - name: "Pages légales FR et EN"
+    criteria: [1, 2]
+    steps:
+      - goto: /legal/notice?lang=fr
+      - shot: "mentions-fr"
+      - goto: /legal/notice?lang=en
+      - shot: "mentions-en"
+      - goto: /legal/privacy?lang=fr
+      - shot: "confidentialite-fr"
+      - goto: /legal/privacy?lang=en
+      - shot: "confidentialite-en"
+  - name: "Liens de langue et aucune indexation"
+    criteria: [3, 4]
+    steps:
+      - goto: /
+      - shot: "accueil-liens"
+      - goto: /contact
+      - shot: "contact-liens"
+      - goto: /legal/privacy
+      - shot: "confidentialite-liens"
+      - goto: /page-qui-n-existe-pas?lang=fr
+      - see: "Cette page n’existe pas."
+      - shot: "404-fr"
+      - goto: /page-qui-n-existe-pas?lang=en
+      - see: "This page does not exist."
+      - shot: "404-en"

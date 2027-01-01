@@ -169,3 +169,11 @@ Context: La demande proposait d’ajouter au plan « Adresse de l’éditeur dan
 Decision: La personne précise que Kete n’a pas d’adresse postale à publier : le spec n’est pas ajouté. L’entrée p4.1 devient la seule mise en ligne, à l’adresse gratuite de l’hébergeur.
 
 Why: Consigne de la personne ; un spec qui attend un fait qui ne viendra pas resterait ouvert pour rien.
+
+## D-022 — Les liens de langue ne reprennent jamais une adresse du visiteur (2027-01-01, 008)
+
+Context: Une remarque de sécurité : les liens `hreflang` de D-020 étaient construits avec l’hôte de la requête (`Host`, `X-Forwarded-Host`) et le chemin tapé. Un visiteur, ou un cache trompé, pouvait faire écrire dans la page une adresse de son choix (`//autre-site/…`, faux hôte).
+
+Decision: L’adresse du site vient de l’hébergeur au moment de la construction : `URL` (posée par Netlify, l’adresse gratuite) ou `SITE_URL` pour un autre hôte, vérifiée (`src/platform/origin.ts`, http(s) seulement, sans identifiants) et figée par `vite.config.ts`. Sans elle (aperçu, tests), les liens restent relatifs au site (`/contact?lang=en`). Le chemin est celui, fixe, de chaque route (`/`, `/contact`, `/legal/<page>` pris dans la liste des pages légales) ; `languageLinks` refuse tout autre chemin. La 404 et une page légale refusée n’ont pas de liens, mais leur propre titre et description, dans leur langue (« Page introuvable » / « Page not found »). Remplace la partie « adresse de la requête » de D-020.
+
+Why: Rien de ce qu’envoie le visiteur n’entre dans l’en-tête de la page ; l’adresse reste celle de l’hébergeur sans être écrite dans le code, et un test l’assure.

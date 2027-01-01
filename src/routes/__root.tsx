@@ -8,33 +8,29 @@ import '@fontsource/dm-serif-display/400.css';
 import css from '@/design/site.css?url';
 import { LegalLinks } from '@/features/legal/LegalLinks.tsx';
 import { chooseLang, LangContext, LANGS, useLang, useT, type Lang } from '@/platform/i18n.ts';
-import { getLang, getOrigin } from '@/platform/lang.ts';
-import { languageLinks, ROBOTS } from '@/platform/seo.ts';
+import { getLang } from '@/platform/lang.ts';
+import { ROBOTS } from '@/platform/seo.ts';
 import { shellTexts } from '@/platform/texts.ts';
 import { site } from '@/site.ts';
 
 export const Route = createRootRoute({
-  beforeLoad: async ({ location }) => ({
-    lang: await getLang(),
-    origin: await getOrigin(),
-    path: location.pathname,
-  }),
+  beforeLoad: async () => ({ lang: await getLang() }),
+  // Each page gives its own title, description and language links from its fixed path (D-022); a
+  // missing page gives none, only its own title. Like every page, the 404 is not indexed (D-019).
   head: ({ match, matches }) => {
-    // A missing page (no route under the root, or one that refused its address) has no other version
-    // to point to; like every page, it is not indexed (D-019).
-    const missing =
-      matches.length < 2 || matches.some((m) => m.error || m.status === 'notFound' || m.status === 'error');
+    // A missing page: no route under the root, or one that refused its address (LEARNINGS 008).
+    const missing = matches.length < 2 || matches.some((m) => m.error || m.status === 'notFound');
+    const t = shellTexts[match.context.lang];
     return {
       meta: [
         { charSet: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { title: site.name },
+        ...(missing
+          ? [{ title: t.notFoundTitle }, { name: 'description', content: t.notFound }]
+          : [{ title: site.name }]),
         { name: 'robots', content: ROBOTS },
       ],
-      links: [
-        { rel: 'stylesheet', href: css },
-        ...(missing ? [] : languageLinks(match.context.origin, match.context.path)),
-      ],
+      links: [{ rel: 'stylesheet', href: css }],
     };
   },
   component: () => (

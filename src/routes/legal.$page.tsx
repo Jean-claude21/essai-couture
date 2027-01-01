@@ -15,11 +15,15 @@ export const Route = createFileRoute('/legal/$page')({
   },
   head: ({ match, params }) => {
     const texts = legalTexts[match.context.lang];
-    if (!isLegalPage(params.page)) return {};
-    return pageHead({
-      title: texts[`${params.page}Title`],
-      description: format(texts[`${params.page}Description`], { name: site.publisher.name }),
-    });
+    if (!isLegalPage(params.page) || !availableLegalPages(site).includes(params.page)) return {};
+    // The path comes from the fixed list of legal pages, not from the address typed.
+    return pageHead(
+      {
+        title: texts[`${params.page}Title`],
+        description: format(texts[`${params.page}Description`], { name: site.publisher.name }),
+      },
+      `/legal/${params.page}`,
+    );
   },
   loader: () => getAudience(),
   component: () => {
